@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Executive One-Pager / M&amp;A-Teaser – ArtikelSchreiber.com Portfolio</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+    color: #0F2537;
+    background: #E2E8F0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #FFFFFF;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  @media print { body { background: #FFFFFF; } }
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #0F2537 0%, #1D3E58 100%);
+    color: #FFFFFF;
+    padding: 5.5mm 10mm 4.8mm 10mm;
+    border-bottom: 3.5px solid #C59B27;
+    flex-shrink: 0;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 5mm; }
+  .hero .kicker { font-size: 7.2pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #F5D77A; margin-bottom: 1.5px; }
+  .hero h1 { font-size: 15.2pt; font-weight: 800; line-height: 1.12; }
+  .hero .domains { font-size: 9pt; font-weight: 600; color: #CBD5E1; margin-top: 2px; }
+  .price-box {
+    background: rgba(197,155,39,0.16);
+    border: 1.5px solid #C59B27;
+    border-radius: 5px;
+    padding: 2.5mm 4mm;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .price-box .p-lbl { font-size: 6.6pt; text-transform: uppercase; letter-spacing: 0.7px; color: #F5D77A; font-weight: 700; }
+  .price-box .p-val { font-size: 14.5pt; font-weight: 800; color: #FFFFFF; line-height: 1.15; }
+  .price-box .p-sub { font-size: 6.8pt; color: #E2E8F0; }
+  .trust-strip {
+    margin-top: 3mm;
+    padding-top: 2.2mm;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.4pt;
+    color: #D1FAE5;
+  }
+  /* Main Body */
+  .body-wrap { padding: 4mm 10mm 3.5mm 10mm; flex: 1; display: flex; flex-direction: column; gap: 2.8mm; overflow: hidden; }
+  /* 4 KPI Cards */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; }
+  .kpi { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 3px solid #0F2537; border-radius: 5px; padding: 2.2mm 2.8mm; }
+  .kpi.em { border-top-color: #1B7F5C; }
+  .kpi.gold { border-top-color: #C59B27; }
+  .kpi .lbl { font-size: 6.5pt; font-weight: 700; text-transform: uppercase; color: #64748B; }
+  .kpi .val { font-size: 11.2pt; font-weight: 800; color: #0F2537; margin: 1px 0; }
+  .kpi .sub { font-size: 6.6pt; color: #334E68; line-height: 1.22; }
+  /* Section Title */
+  .sec-h { font-size: 8.8pt; font-weight: 800; color: #0F2537; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1.5px solid #0F2537; padding-bottom: 1mm; margin-bottom: 1.8mm; display: flex; justify-content: space-between; align-items: baseline; }
+  .sec-h span { font-size: 6.8pt; font-weight: 600; color: #64748B; text-transform: none; letter-spacing: 0; }
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
+  th { background: #0F2537; color: #FFFFFF; padding: 3.2px 5px; text-align: left; font-size: 7pt; }
+  th.num, td.num { text-align: right; }
+  td { padding: 3px 5px; border-bottom: 1px solid #E2E8F0; color: #1E293B; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  tr.tot td { background: #EEF2F6; font-weight: 700; border-top: 1.2px solid #0F2537; }
+  /* Badges */
+  .badges { display: flex; flex-wrap: wrap; gap: 2.5px; margin-top: 1.5mm; }
+  .b-tag { background: #F1F5F9; border: 1px solid #CBD5E1; color: #0F2537; font-size: 6.7pt; font-weight: 700; padding: 1.2px 4.5px; border-radius: 3px; }
+  .b-tag.hl { background: #FEF3C7; border-color: #E5BC48; color: #78350F; }
+  /* 2 Columns */
+  .col2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.8mm; flex: 1; }
+  .box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 5px; padding: 2.6mm 3.2mm; }
+  .box.em { border-left: 3.5px solid #1B7F5C; }
+  .box.gold { border-left: 3.5px solid #C59B27; }
+  .box.navy { border-left: 3.5px solid #0F2537; }
+  .box h3 { font-size: 8.3pt; font-weight: 800; color: #0F2537; margin-bottom: 1.2mm; }
+  .box p, .box li { font-size: 7.15pt; line-height: 1.3; color: #334E68; }
+  ul.c { padding-left: 3.6mm; }
+  ul.c li { margin-bottom: 1mm; }
+  /* Process bar */
+  .proc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .p-step { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 2.5px solid #334E68; border-radius: 4px; padding: 2mm 2.5mm; }
+  .p-step.last { border-top-color: #1B7F5C; }
+  .p-step strong { display: block; font-size: 7.2pt; color: #0F2537; margin-bottom: 1px; }
+  .p-step span { font-size: 6.7pt; color: #475569; line-height: 1.24; display: block; }
+  /* Footer */
+  .footer {
+    background: #0F2537;
+    color: #E2E8F0;
+    padding: 3.8mm 10mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .footer .contact strong { color: #F5D77A; font-size: 9pt; }
+  .footer .contact div { font-size: 7.8pt; margin-top: 1px; }
+  .footer .tax { font-size: 6.6pt; color: #94A3B8; max-width: 82mm; text-align: right; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="kicker">Executive One-Pager · Direktverkauf (M&amp;A Asset Deal)</div>
+        <h1>3-Domain KI-Content- &amp; SEO-Autoritäts-Portfolio</h1>
+        <div class="domains">ArtikelSchreiber.com &nbsp;·&nbsp; ArtikelSchreiben.com &nbsp;·&nbsp; UNAIQUE.NET &nbsp;|&nbsp; Historie seit 2018–2020</div>
+      </div>
+      <div class="price-box">
+        <div class="p-lbl">Kaufpreis (Asset Deal)</div>
+        <div class="p-val">60.000 EUR VB</div>
+        <div class="p-sub">inkl. 10 Consultingstunden</div>
+      </div>
+    </div>
+    <div class="trust-strip">
+      <span><strong>&#10003; Treuhand-Closing (Zug-um-Zug):</strong> Escrow.com (EUR, 50/50 ca. 550 EUR/Partei) oder deutsches anwaltliches Anderkonto</span>
+      <span style="color:#CBD5E1;">Stand: 18.12.2026</span>
+    </div>
+  </div>
+
+  <div class="body-wrap">
+    <!-- KPI Strip -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="lbl">SEO-Autorität</div>
+        <div class="val">3&times; Ahrefs DR 52</div>
+        <div class="sub">69 eindeut. ext. Root-Dom. · 25 Tier-1-Trust-Quellen</div>
+      </div>
+      <div class="kpi em">
+        <div class="lbl">Webalizer (24M, separat)</div>
+        <div class="val">1.101.418</div>
+        <div class="sub">Server-Sessions · 59–75 % Human (649.837–826.064) · Nov 26: 39.639</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">GSC Web (16M, separat)</div>
+        <div class="val">3.273 Klicks</div>
+        <div class="sub">420.141 Imp. · 80,1 % DACH · Bild separat: 32 Kl. / 22.563 Imp.</div>
+      </div>
+      <div class="kpi gold">
+        <div class="lbl">B2B-Inbound 2026</div>
+        <div class="val">ca. 22.200 EUR</div>
+        <div class="sub">0 € Ads · via Impressum (Consulting-Proof) · Fixkosten ~996 €/J.</div>
+      </div>
+    </div>
+
+    <!-- Portfolio Table -->
+    <div>
+      <div class="sec-h">Portfolio-Übersicht &amp; verifizierte Kennzahlen <span>Strikte Trennung: GSC (17.08.25–16.12.26) vs. Webalizer (Jan 25–18.12.26)</span></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset (je Ahrefs DR 52)</th>
+            <th>Strategische Rolle</th>
+            <th class="num">Ext. Root-Dom. / ext. Links (GSC)</th>
+            <th class="num">GSC Web 16M (Klicks / Imp.)</th>
+            <th class="num">Webalizer 24M / Nov 26 (Sessions)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ArtikelSchreiber.com</strong></td>
+            <td>Flaggschiff &amp; Backlink-Trust-Anker</td>
+            <td class="num"><strong>61</strong> (252 ext. · 499 int.)</td>
+            <td class="num">505 / 98.116</td>
+            <td class="num"><strong>615.961</strong> / 17.522</td>
+          </tr>
+          <tr>
+            <td><strong>UNAIQUE.NET</strong></td>
+            <td>KI-Search-, Intl.- &amp; AI-Discovery-Motor</td>
+            <td class="num"><strong>30</strong> (134 ext. · 623 int.)</td>
+            <td class="num"><strong>2.459 / 229.303</strong> (Pos. 27,1)</td>
+            <td class="num">388.010 / <strong>17.912</strong></td>
+          </tr>
+          <tr>
+            <td><strong>ArtikelSchreiben.com</strong></td>
+            <td>Exact-Match-Komplementär &amp; Co-Ranking</td>
+            <td class="num"><strong>18*</strong> (55 ext. · 944 int.)</td>
+            <td class="num">309 / 92.722</td>
+            <td class="num">97.447 / 4.205</td>
+          </tr>
+          <tr class="tot">
+            <td>Portfolio Gesamt</td>
+            <td>3-Domain-Ökosystem (DACH + Intl.)</td>
+            <td class="num">69 eindeut. Dom. (25 Tier-1)</td>
+            <td class="num">3.273 / 420.141</td>
+            <td class="num">1.101.418 / 39.639</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="badges">
+        <span style="font-size:6.8pt;font-weight:700;color:#64748B;padding:2px 2px 0 0;">Tier-1-Trust (GSC):</span>
+        <span class="b-tag hl">data.niaid.nih.gov</span>
+        <span class="b-tag hl">scholar.google.com</span>
+        <span class="b-tag hl">zenodo.org</span>
+        <span class="b-tag hl">huggingface.co</span>
+        <span class="b-tag">academia.edu</span>
+        <span class="b-tag">mendeley.com</span>
+        <span class="b-tag">ssrn.com</span>
+        <span class="b-tag">orcid.org</span>
+        <span class="b-tag">github.com</span>
+        <span class="b-tag">sourceforge.net</span>
+        <span class="b-tag hl">saashub.com (vs. Grammarly/Copy.ai)</span>
+        <span class="b-tag">crunchbase.com</span>
+        <span class="b-tag">textbroker.de</span>
+      </div>
+    </div>
+
+    <!-- 2-Column Strategic Core -->
+    <div class="col2">
+      <div style="display:flex;flex-direction:column;gap:3mm;">
+        <div class="box em" style="flex:1;">
+          <h3>Priorisierte Werthebel ab Tag 1 (Strategischer Case)</h3>
+          <ul class="c">
+            <li><strong>1. SaaS-/Credit-Paywall &amp; High-RPM Affiliate:</strong> Bestehender KI-Workflow zu <strong>~0,15 EUR/Artikel API-Kosten</strong> ermöglicht <strong>&gt;85 % Bruttomarge</strong> bei Abos/Credits; zusätzlich lukrative KI-/SEO-/Hosting-Affiliates.</li>
+            <li><strong>2. B2B-Lead-Funnels statt Impressums-Kontakt:</strong> Prominente Leistungs-CTAs &amp; Terminbuchung skalieren die organische B2B-Nachfrage.</li>
+            <li><strong>3. 3&times; DR-52-Autorität &amp; Seite-1-Quick-Wins:</strong> Spart 18–36 Monate SEO-Aufbau. Doppel-Ranking auf <em>ki text generator kostenlos ohne anmeldung</em> (<code>UNAIQUE.NET</code> Pos. 7,62 + <code>ArtikelSchreiben.com</code> Pos. 11,03 = <strong>34.246 Imp. / 627 Klicks</strong>), plus <strong>376 ChatGPT-Referrals</strong> &amp; Content-Pruning-Hebel auf <code>ArtikelSchreiber.com</code>.</li>
+            <li><strong>4. Display-Ads:</strong> Nur als ergänzende Grundmonetarisierung kalkuliert.</li>
+          </ul>
+        </div>
+        <div class="box gold">
+          <h3>B2B-Inbound-Proof 2026 &amp; Schlanke Kosten</h3>
+          <p><strong>ca. 22.200 EUR Consulting-Umsatz 2026</strong> (0 € Ads, 0 Kaltakquise – rein passiv via Impressum: knapp 13.400 € Freelancer Nov 26, 8.000 € Unternehmen Chemnitz, 800 € Unternehmen Potsdam). <em>Ehrlich deklariert als Consulting-Nachfragebeleg mit Projektkonzentration (kein SaaS-ARR-Multiple).</em></p>
+          <p style="margin-top:1.2mm;"><strong>Fixkosten:</strong> ~36 EUR/Jahr (3 Domains) + ~80 EUR/Mon. Server (Downgrade technisch problemlos) = <strong>~996 EUR/Jahr</strong>.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:3mm;">
+        <div class="box navy" style="flex:1;">
+          <h3>Schlüsselfertiger Lieferumfang (Komplettpaket)</h3>
+          <ul class="c">
+            <li><strong>3&times; Domain-Auth-Codes:</strong> <code>ArtikelSchreiber.com</code>, <code>ArtikelSchreiben.com</code>, <code>UNAIQUE.NET</code> (beide DE-Exact-Match-Schreibweisen + internationale KI-Brand).</li>
+            <li><strong>Kompletter Server-/Root-Transfer</strong> über den Provider (oder begleitete Migration / Server-Downgrade).</li>
+            <li><strong>Sämtliche Quellcodes, Templates &amp; Skripte:</strong> Produktive KI-Textgeneratoren, API-Anbindung, Frontend &amp; Wartungsskripte.</li>
+            <li><strong>Datenbanken, Daten-Dateien &amp; Security:</strong> Vollständige DBs, Crontabs, Firewall-/Bot-Schutz-Konfigurationen, Webalizer-Archiv.</li>
+            <li><strong>10 Experten-Consultingstunden inklusive:</strong> Technik-Walkthrough, Migration/Downgrade sowie SEO- &amp; Monetarisierungs-Roadmap (weitere Stunden optional buchbar).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Traffic-Transparenz (Datenraum-verifiziert)</h3>
+          <p>Webalizer-Sessions (24M: 1.101.418; Dez 1–18: 25.800 = Ø 1.433/Tag) enthalten Direct, Referrals, Suchmaschinen &amp; KI-Crawler (134.584 AI-Bots 24M). Nach IgnoreURL-Bereinigung (22.08.2026) liegt der Browser-Anteil in Top-100 UAs bei <strong>72,7–74,0 % (Nov/Dez 2026)</strong> und stützt die Session-Analyse von <strong>59–75 % echten Human-Sessions</strong>. *<code>ArtikelSchreiben.com</code> erreicht GSC-999-Cap.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Step Transaction Bar -->
+    <div>
+      <div class="sec-h" style="margin-bottom:1.8mm;">M&amp;A-Closing in 4 Schritten <span>Auszahlung erst nach technischer Prüfung · 100 % treuhänderisch abgesichert</span></div>
+      <div class="proc">
+        <div class="p-step"><strong>1. Due Diligence</strong><span>Datenraum (GSC, Webalizer, Belege 2026) &amp; Live-Code-Einblick</span></div>
+        <div class="p-step"><strong>2. APA &amp; Treuhand</strong><span>Kaufvertrag &amp; Einzahlung via Escrow.com (~550 €/Partei) o. Anderkonto</span></div>
+        <div class="p-step"><strong>3. Übergabe &amp; Prüfung</strong><span>3&times; Auth-Codes, Server-Transfer, Code/DBs &amp; techn. Verifizierung</span></div>
+        <div class="p-step last"><strong>4. Freigabe &amp; Consulting</strong><span>Auszahlung, ordnungsgem. Rechnung &amp; Start der 10 Consultingstunden</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="contact">
+      <strong>Direktkontakt für Datenraum &amp; Erstgespräch: Sebastian Enger</strong>
+      <div>E-Mail: Sebastian.Enger@ArtikelSchreiber.com &nbsp;|&nbsp; Telefon: +49 152 561 562 82</div>
+    </div>
+    <div class="tax">
+      Kaufpreis: 60.000 EUR VB (Asset Deal). Endpreis ohne MwSt.-Ausweisung gemäß § 19 UStG (Kleinunternehmerregelung) bzw. vorbehaltlich steuerlicher Prüfung einer nicht steuerbaren Geschäftsveräußerung im Ganzen (§ 1 Abs. 1a UStG).
+    </div>
+  </div>
+</div>
+</body>
+</html>

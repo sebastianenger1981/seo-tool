@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>M&amp;A-Verkaufs-Exposé – ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</title>
+<style>
+  @page {
+    size: 297mm 167mm;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+    color: #0F2537;
+    background: #E2E8F0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 297mm;
+    height: 167mm;
+    background: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 8mm auto;
+    box-shadow: 0 4px 20px rgba(15,37,55,0.12);
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .slide { margin: 0; box-shadow: none; }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+  .top-bar { height: 5px; background: linear-gradient(90deg, #0F2537 0%, #334E68 65%, #C59B27 100%); flex-shrink: 0; }
+  .slide-header {
+    padding: 5mm 12mm 2.8mm 12mm;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .slide-header .kicker { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: #C59B27; margin-bottom: 1px; }
+  .slide-header h1 { font-size: 14.8pt; font-weight: 800; color: #0F2537; line-height: 1.15; }
+  .slide-header .badge { background: #F1F5F9; color: #334E68; border: 1px solid #CBD5E1; border-radius: 4px; padding: 3px 9px; font-size: 8pt; font-weight: 700; white-space: nowrap; }
+  .slide-body { padding: 3.8mm 12mm 3mm 12mm; flex: 1; display: flex; flex-direction: column; gap: 3mm; overflow: hidden; }
+  .slide-footer {
+    height: 8.5mm;
+    padding: 0 12mm;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.5pt;
+    color: #64748B;
+    flex-shrink: 0;
+  }
+  /* Cover Slide */
+  .cover { background: linear-gradient(135deg, #0F2537 0%, #1B3A52 60%, #0F2537 100%); color: #FFFFFF; }
+  .cover-content { padding: 14mm 15mm 10mm 15mm; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-tag { display: inline-block; border: 1px solid #C59B27; color: #F5D77A; font-size: 9pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 4px 12px; border-radius: 3px; margin-bottom: 5mm; }
+  .cover h1 { font-size: 27pt; font-weight: 800; line-height: 1.15; margin-bottom: 3mm; letter-spacing: -0.3px; }
+  .cover h1 span { color: #E5BC48; }
+  .cover .sub { font-size: 12pt; color: #CBD5E1; max-width: 225mm; line-height: 1.45; }
+  .cover-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; margin-top: 6mm; }
+  .cover-kpi { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-top: 3px solid #C59B27; border-radius: 6px; padding: 4.5mm; }
+  .cover-kpi.em { border-top-color: #1B7F5C; }
+  .cover-kpi .lbl { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.6px; color: #94A3B8; font-weight: 700; }
+  .cover-kpi .val { font-size: 16.5pt; font-weight: 800; color: #FFFFFF; margin: 2px 0; }
+  .cover-kpi .val.gold { color: #F5D77A; }
+  .cover-kpi .meta { font-size: 7.8pt; color: #CBD5E1; line-height: 1.3; }
+  .cover-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 4.5mm; font-size: 8.6pt; color: #CBD5E1; }
+  .escrow-seal { background: rgba(27,127,92,0.22); border: 1px solid #34D399; color: #D1FAE5; padding: 5px 12px; border-radius: 5px; font-weight: 700; font-size: 8.5pt; }
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid-2-60 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 5mm; }
+  .grid-2-40 { display: grid; grid-template-columns: 0.92fr 1.38fr; gap: 4.5mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 3.3mm 4mm; }
+  .card.navy { background: #0F2537; color: #FFFFFF; border-color: #0F2537; }
+  .card.gold-accent { border-left: 4px solid #C59B27; }
+  .card.em-accent { border-left: 4px solid #1B7F5C; }
+  .card.navy-accent { border-left: 4px solid #0F2537; }
+  .card h3 { font-size: 10.5pt; font-weight: 700; color: #0F2537; margin-bottom: 2mm; }
+  .card.navy h3 { color: #F5D77A; }
+  .card p, .card li { font-size: 8.6pt; line-height: 1.38; color: #334E68; }
+  .card.navy p, .card.navy li { color: #E2E8F0; }
+  ul.clean { padding-left: 4.5mm; }
+  ul.clean li { margin-bottom: 1.4mm; }
+  /* KPI Mini Tiles */
+  .kpi-tile { background: #F8FAFC; border: 1px solid #E2E8F0; border-top: 3px solid #0F2537; border-radius: 5px; padding: 3mm 3.5mm; }
+  .kpi-tile.em { border-top-color: #1B7F5C; }
+  .kpi-tile.gold { border-top-color: #C59B27; }
+  .kpi-tile .k-lbl { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #64748B; }
+  .kpi-tile .k-val { font-size: 13.5pt; font-weight: 800; color: #0F2537; margin: 1px 0; }
+  .kpi-tile .k-sub { font-size: 7.4pt; color: #475569; }
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  th { background: #0F2537; color: #FFFFFF; text-align: left; padding: 5px 7px; font-weight: 700; font-size: 7.9pt; }
+  th.num, td.num { text-align: right; }
+  td { padding: 4.2px 7px; border-bottom: 1px solid #E2E8F0; color: #1E293B; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  tr.tot td { background: #EEF2F6; font-weight: 700; color: #0F2537; border-top: 1.5px solid #0F2537; }
+  /* Badges & Notes */
+  .pill { display: inline-block; padding: 1.5px 6px; border-radius: 3px; font-size: 7.4pt; font-weight: 700; }
+  .pill-gsc { background: #DBEAFE; color: #1E40AF; }
+  .pill-web { background: #DCFCE7; color: #166534; }
+  .pill-gold { background: #FEF3C7; color: #92400E; }
+  .note-bar { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #C59B27; border-radius: 4px; padding: 2.5mm 3.5mm; font-size: 7.9pt; color: #334E68; line-height: 1.35; }
+  .note-bar.em { background: #F0FDF4; border-color: #BBF7D0; border-left-color: #1B7F5C; }
+  /* Charts */
+  .chart-box { width: 100%; display: flex; justify-content: center; align-items: center; }
+  .chart-svg { width: 100%; height: auto; max-height: 100%; display: block; }
+  /* Step boxes */
+  .step-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 4px solid #0F2537; border-radius: 6px; padding: 4mm; display: flex; flex-direction: column; gap: 2mm; }
+  .step-box.s2 { border-top-color: #334E68; }
+  .step-box.s3 { border-top-color: #C59B27; }
+  .step-box.s4 { border-top-color: #1B7F5C; }
+  .step-num { font-size: 8pt; font-weight: 800; color: #C59B27; text-transform: uppercase; letter-spacing: 0.8px; }
+  .step-box h4 { font-size: 9.8pt; font-weight: 800; color: #0F2537; }
+  .step-box p { font-size: 8.1pt; line-height: 1.35; color: #334E68; }
+</style>
+</head>
+<body>
+
+<!-- ==================== FOLIE 1: DECKBLATT ==================== -->
+<section class="slide cover">
+  <div class="top-bar"></div>
+  <div class="cover-content">
+    <div>
+      <div class="cover-tag">Vertrauliches M&amp;A-Verkaufs-Exposé · Strukturierter Asset Deal</div>
+      <h1>3-Domain KI-Content- &amp; SEO-Autoritäts-Portfolio:<br><span>ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span></h1>
+      <p class="sub">Schlüsselfertiges, historisch gewachsenes Digital-Asset-Ökosystem (seit 2018–2020) für etablierte SEO-Agenturen, Content-Marketing-Unternehmen, Publisher-Holdings und KI-SaaS-Anbieter im DACH-Raum &amp; international.</p>
+    </div>
+
+    <div class="cover-kpis">
+      <div class="cover-kpi">
+        <div class="lbl">Kaufpreis (Asset Deal)</div>
+        <div class="val gold">60.000 EUR</div>
+        <div class="meta">Verhandlungsbasis · direkt vom Gründer · inkl. 10 Experten-Consultingstunden</div>
+      </div>
+      <div class="cover-kpi em">
+        <div class="lbl">SEO- &amp; Backlink-Autorität</div>
+        <div class="val">3&times; Ahrefs DR 52</div>
+        <div class="meta">69 eindeutige ext. Root-Domains (GSC) · 25 Tier-1-Trust-Quellen (NIH, Zenodo, HuggingFace, SaaSHub)</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="lbl">Webalizer Server-Sessions</div>
+        <div class="val">1.101.418</div>
+        <div class="meta">24M (Jan 25–18.12.26) · 59–75 % Human-Anteil · Nov 2026: 39.639 Besuche</div>
+      </div>
+      <div class="cover-kpi em">
+        <div class="lbl">GSC Web (16M) &amp; B2B-Proof</div>
+        <div class="val">3.273 Klicks</div>
+        <div class="meta">420.141 Web-Imp. (80,1 % DACH) · ca. 22.200 EUR B2B-Inbound 2026 (0 € Ads)</div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div>
+        <strong>Direktkontakt:</strong> Sebastian Enger · Sebastian.Enger@ArtikelSchreiber.com · +49 152 561 562 82<br>
+        <span style="font-size:7.8pt;color:#94A3B8;">Daten-Cut-off: 18.12.2026 (GSC 16M Web/Bild getrennt &amp; Webalizer 24M Stand 09:30 CET) · Endpreis gem. § 19 UStG / § 1 Abs. 1a UStG</span>
+      </div>
+      <div class="escrow-seal">&#10003; Treuhand-Closing: Escrow.com (~550 €/Partei) oder deutsches Anderkonto</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOLIE 2: EXECUTIVE SUMMARY ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Executive Summary</div>
+      <h1>Strategische Wertlogik: Autorität, KI-Workflow &amp; ungehobene Monetarisierung</h1>
+    </div>
+    <div class="badge">Kein ARR-Hype · 100 % Faktenbasis</div>
+  </div>
+  <div class="slide-body">
+    <div class="note-bar">
+      <strong>Positionierung auf Augenhöhe:</strong> Dieses Portfolio wird bewusst <strong>nicht</strong> als „passives SaaS-ARR-Multiple“ angeboten, sondern als <strong>strategisches SEO-Autoritäts-, KI-Content- und Reichweiten-Ökosystem</strong>. Käufer erwerben 18–36 Monate SEO-Vorsprung, ein lauffähiges KI-Textgenerator-Setup mit ~0,15 EUR Stückkosten und einen validierten B2B-Nachfragebeweis – noch <em>vor</em> aktiver Traffic-Monetarisierung.
+    </div>
+    <div class="grid-2" style="flex:1;">
+      <div class="card navy-accent">
+        <h3>1. Warum für SEO-Agenturen &amp; Publisher-Holdings?</h3>
+        <ul class="clean">
+          <li><strong>Dreifache DR-52-Autorität ab Tag 1:</strong> Alle drei Domains verfügen über Ahrefs DR 52 und gewachsene Historie seit 2018–2020 – ideal für interne Themen-Hubs, Linkkraft-Synergien und eigene Content-Offensiven.</li>
+          <li><strong>Beide deutschen Exact-Match-Schreibweisen gesichert:</strong> <code>ArtikelSchreiber.com</code> (Substantiv) und <code>ArtikelSchreiben.com</code> (Verb) plus internationale KI-Marke <code>UNAIQUE.NET</code>.</li>
+          <li><strong>Nicht replizierbare Tier-1-Trust-Signale:</strong> 69 eindeutige externe Root-Domains (ohne Eigenverbund), darunter 25 verifizierte Tier-1-Quellen (<code>nih.gov</code>, <code>scholar.google.com</code>, <code>zenodo.org</code>, <code>huggingface.co</code>, <code>academia.edu</code>, <code>mendeley.com</code>, <code>ssrn.com</code>, <code>orcid.org</code>, <code>textbroker.de</code>).</li>
+          <li><strong>Doppel-Ranking auf Money-Keywords:</strong> <code>UNAIQUE.NET</code> (Pos. 7,62) und <code>ArtikelSchreiben.com</code> (Pos. 11,03) bündeln zusammen <strong>34.246 Imp. / 627 Klicks</strong> allein auf <em>„ki text generator kostenlos ohne anmeldung“</em>.</li>
+        </ul>
+      </div>
+      <div class="card em-accent">
+        <h3>2. Warum für KI-SaaS-Unternehmen &amp; B2B-Dienstleister?</h3>
+        <ul class="clean">
+          <li><strong>Validierte B2B-Zahlungsbereitschaft (0 € Ads):</strong> ca. <strong>22.200 EUR</strong> Consulting-Umsatz in 2026 rein passiv über Kontaktanfragen im Impressum (ehrlich als Dienstleistungsumsatz mit Projektkonzentration deklariert).</li>
+          <li><strong>SaaS-fähige Unit Economics (>85 % Bruttomarge):</strong> Fertige KI-Artikelerstellung zu ~<strong>0,15 EUR API-Kosten/Artikel</strong> bei nur ~<strong>996 EUR/Jahr Fixkosten</strong> (~36 € Domains + ~960 € Server mit Downgrade-Potenzial).</li>
+          <li><strong>Internationale SaaS-Brand-Validierung:</strong> <code>UNAIQUE.NET</code> ist auf <code>saashub.com</code> direkt im Vergleich neben <strong>Grammarly, Copy.ai und ProWritingAid</strong> gelistet und erzielt bereits <strong>376 direkte ChatGPT-Referrals</strong>.</li>
+          <li><strong>Risikofreie Übergabe:</strong> Treuhand-Closing über Escrow.com (~550 €/Partei) oder deutsches Anderkonto plus <strong>10 Experten-Consultingstunden inklusive</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="kpi-tile"><div class="k-lbl">Kaufpreis (Asset Deal)</div><div class="k-val">60.000 EUR VB</div><div class="k-sub">§ 19 UStG / § 1 Abs. 1a UStG</div></div>
+      <div class="kpi-tile em"><div class="k-lbl">Laufende Fixkosten</div><div class="k-val">~996 EUR / Jahr</div><div class="k-sub">36 € Domains · 80 €/Mon. Server</div></div>
+      <div class="kpi-tile gold"><div class="k-lbl">API-Stückkosten</div><div class="k-val">~0,15 EUR / Art.</div><div class="k-sub">&gt;85 % Bruttomarge im SaaS-Modell</div></div>
+      <div class="kpi-tile"><div class="k-lbl">Übergabe-Begleitung</div><div class="k-val">10 Std. inklusive</div><div class="k-sub">Walkthrough, Migration &amp; Roadmap</div></div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 2 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 3: PORTFOLIO-GESAMTÜBERSICHT ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Portfolio-Gesamtübersicht</div>
+      <h1>Alle 3 Assets im Direktvergleich – Strikte Trennung GSC vs. Webalizer</h1>
+    </div>
+    <div class="badge">Datenstand: 18.12.2026</div>
+  </div>
+  <div class="slide-body">
+    <table>
+      <thead>
+        <tr>
+          <th>Kennzahl (Quelle &amp; Zeitraum)</th>
+          <th class="num">ArtikelSchreiber.com</th>
+          <th class="num">UNAIQUE.NET</th>
+          <th class="num">ArtikelSchreiben.com</th>
+          <th class="num">Portfolio Gesamt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ahrefs DR / Historie</strong></td>
+          <td class="num"><strong>DR 52</strong> (seit 2018–2020)</td>
+          <td class="num"><strong>DR 52</strong> (seit 2018–2020)</td>
+          <td class="num"><strong>DR 52</strong> (seit 2018–2020)</td>
+          <td class="num"><strong>3&times; DR 52</strong></td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-gsc">GSC Links</span> <strong>Externe Links / ext. Root-Domains</strong></td>
+          <td class="num"><strong>252</strong> (61 Dom.)</td>
+          <td class="num">134 (30 Dom.)</td>
+          <td class="num">55 (18 Dom.)*</td>
+          <td class="num"><strong>441 (69 eindeut. Dom.)</strong></td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-gsc">GSC Links</span> Interne Verbund-Synergie-Links</td>
+          <td class="num">499 (66,4 %)</td>
+          <td class="num">623 (82,3 %)</td>
+          <td class="num">944 (94,5 %)*</td>
+          <td class="num">2.066 (82,4 %)</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-gsc">GSC Web 16M</span> <strong>Klicks / Impressionen</strong></td>
+          <td class="num">505 / 98.116</td>
+          <td class="num"><strong>2.459 / 229.303</strong></td>
+          <td class="num">309 / 92.722</td>
+          <td class="num"><strong>3.273 / 420.141</strong></td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-gsc">GSC Web 16M</span> Ø CTR / Ø Position &amp; Bildsuche</td>
+          <td class="num">0,51 % / Pos. 58,1 · Bild: 21</td>
+          <td class="num"><strong>1,07 % / Pos. 27,1</strong> · Bild: 11</td>
+          <td class="num">0,33 % / Pos. 49,9 · Bild: 0</td>
+          <td class="num"><strong>0,78 % / Pos. 39,4</strong> · Bild: 32 Kl.</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-web">Webalizer 24M</span> <strong>Server-Sessions / Seiten</strong></td>
+          <td class="num"><strong>615.961</strong> / 2.398.537</td>
+          <td class="num">388.010 / 926.774</td>
+          <td class="num">97.447 / 204.943</td>
+          <td class="num"><strong>1.101.418 / 3.530.254</strong></td>
+        </tr>
+        <tr class="tot">
+          <td><span class="pill pill-web">Webalizer Aktuell</span> Nov 26 (Voll) / Dez 26 (18T)</td>
+          <td class="num">17.522 / 13.087</td>
+          <td class="num">17.912 / 10.382</td>
+          <td class="num">4.205 / 2.331</td>
+          <td class="num">39.639 / 25.800 (59–75 % Human)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="chart-box" style="flex:1; max-height:66mm;">
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" style="background:#FFFFFF;font-family:Segoe UI, Inter, Helvetica Neue, Arial, sans-serif;">
+  <rect x="0" y="0" width="960" height="350" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="959" height="349" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0F2537"/>
+  <text x="28" y="34" font-size="17" font-weight="700" fill="#0F2537">Google Search Console: Organische Web-Sichtbarkeit nach Domain (16 Monate)</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">Zeitraum: 17.08.2025 – 16.12.2026 (487 Tage) · Suchtyp: Web (textbasiert) getrennt von Bildsuche &amp; Webalizer</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="86" width="435" height="186" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="44" y="110" font-size="13" font-weight="700" fill="#0F2537">GSC Web-Klicks (16M) — Gesamt: 3.273</text>
+  <text x="44" y="126" font-size="10" fill="#64748B">Suchtyp: Web (textbasiert) · exkl. Bildsuche (32 Klicks)</text>
+  <text x="170" y="163" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F2537">UNAIQUE.NET</text>
+  <rect x="180" y="150" width="146.6" height="20" rx="3" fill="#1B7F5C"/>
+  <text x="334.6" y="164" font-size="11" font-weight="700" fill="#0F2537">2.459 (75,1 %)</text>
+  <text x="170" y="201" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F2537">ArtikelSchreiber.com</text>
+  <rect x="180" y="188" width="30.1" height="20" rx="3" fill="#0F2537"/>
+  <text x="218.1" y="202" font-size="11" font-weight="700" fill="#0F2537">505 (15,4 %)</text>
+  <text x="170" y="239" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F2537">ArtikelSchreiben.com</text>
+  <rect x="180" y="226" width="18.4" height="20" rx="3" fill="#C59B27"/>
+  <text x="206.4" y="240" font-size="11" font-weight="700" fill="#0F2537">309 (9,4 %)</text>
+  <rect x="485" y="86" width="447" height="186" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="501" y="110" font-size="13" font-weight="700" fill="#0F2537">GSC Web-Impressionen (16M) — Gesamt: 420.141</text>
+  <text x="501" y="126" font-size="10" fill="#64748B">inkl. Ø CTR &amp; gewichtete Ø Position · exkl. Bildsuche (22.563 Imp.)</text>
+  <text x="627" y="163" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F2537">UNAIQUE.NET</text>
+  <rect x="637" y="150" width="148.1" height="20" rx="3" fill="#1B7F5C"/>
+  <text x="793.1" y="160" font-size="10.5" font-weight="700" fill="#0F2537">229.303</text>
+  <text x="793.1" y="172" font-size="9" fill="#334E68">CTR 1,07 % · Pos. 27,1</text>
+  <text x="627" y="201" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F2537">ArtikelSchreiber.com</text>
+  <rect x="637" y="188" width="63.4" height="20" rx="3" fill="#0F2537"/>
+  <text x="708.4" y="198" font-size="10.5" font-weight="700" fill="#0F2537">98.116</text>
+  <text x="708.4" y="210" font-size="9" fill="#334E68">CTR 0,51 % · Pos. 58,1</text>
+  <text x="627" y="239" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F2537">ArtikelSchreiben.com</text>
+  <rect x="637" y="226" width="59.9" height="20" rx="3" fill="#C59B27"/>
+  <text x="704.9" y="236" font-size="10.5" font-weight="700" fill="#0F2537">92.722</text>
+  <text x="704.9" y="248" font-size="9" fill="#334E68">CTR 0,33 % · Pos. 49,9</text>
+  <rect x="28" y="282" width="904" height="30" rx="5" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="42" y="301" font-size="10.5" fill="#0F2537"><tspan font-weight="700" fill="#1B7F5C">Geo-Fokus (GSC Web):</tspan> DACH 2.622 Klicks (80,1 %) · International 651 Klicks (19,9 %) · <tspan font-weight="700">Bildsuche separat:</tspan> 32 Klicks / 22.563 Impressionen</text>
+  <!-- Footer -->
+  <line x1="28" y1="316" x2="932" y2="316" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="336" font-size="9.5" fill="#64748B">Quelle: traffic-google-console/*-Performance-on-Search-2026-12-18*.xlsx (Filter-Tabellencheck: Web vs. Bild strikt getrennt, Export 18.12.2026).</text>
+</svg>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 3 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 4: BACKLINK-AUTORITÄT ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">SEO- &amp; Backlink-Autorität</div>
+      <h1>69 Eindeutige Externe Root-Domains &amp; 25 Verifizierte Tier-1-Trust-Quellen</h1>
+    </div>
+    <div class="badge">GSC-Linkexporte · 18.12.2026</div>
+  </div>
+  <div class="slide-body">
+    <div class="chart-box" style="max-height:76mm;">
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" style="background:#FFFFFF;font-family:Segoe UI, Inter, Helvetica Neue, Arial, sans-serif;">
+  <rect x="0" y="0" width="960" height="380" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="959" height="379" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0F2537"/>
+  <text x="28" y="34" font-size="17" font-weight="700" fill="#0F2537">Backlink-Autorität: Strikte Trennung Externe Trust-Domains vs. Verbund-Synergie</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">Vollständige Auswertung aller 6 GSC-Linkexporte (Latest links &amp; More sample links, Exportdatum: 18.12.2026)</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="86" width="455" height="236" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="44" y="110" font-size="13" font-weight="700" fill="#0F2537">GSC-Linkprofil: Extern vs. Interner Verbund</text>
+  <text x="44" y="126" font-size="9.8" fill="#64748B">Strikte Trennung: 441 ext. Links (17,6 %) vs. 2.066 Verbund-Links</text>
+  <rect x="44" y="136" width="11" height="11" rx="2" fill="#1B7F5C"/>
+  <text x="60" y="145.5" font-size="10" font-weight="600" fill="#334E68">Externe Backlinks</text>
+  <rect x="193" y="136" width="11" height="11" rx="2" fill="#334E68"/>
+  <text x="209" y="145.5" font-size="10" font-weight="600" fill="#334E68">Interne Verbund-Synergie-Links</text>
+  <text x="168" y="178" text-anchor="end" font-size="11" font-weight="700" fill="#0F2537">ArtikelSchreiber.com</text>
+  <text x="168" y="191" text-anchor="end" font-size="9.2" fill="#1B7F5C" font-weight="600">61 ext. Root-Domains</text>
+  <rect x="178" y="167" width="54.0" height="20" fill="#1B7F5C"/>
+  <rect x="232.0" y="167" width="106.9" height="20" fill="#334E68"/>
+  <text x="345.9" y="180" font-size="10" font-weight="700" fill="#0F2537">751</text>
+  <text x="345.9" y="192" font-size="8.6" fill="#64748B">(252 ext.)</text>
+  <text x="168" y="224" text-anchor="end" font-size="11" font-weight="700" fill="#0F2537">UNAIQUE.NET</text>
+  <text x="168" y="237" text-anchor="end" font-size="9.2" fill="#1B7F5C" font-weight="600">30 ext. Root-Domains</text>
+  <rect x="178" y="213" width="28.7" height="20" fill="#1B7F5C"/>
+  <rect x="206.7" y="213" width="133.5" height="20" fill="#334E68"/>
+  <text x="347.2" y="226" font-size="10" font-weight="700" fill="#0F2537">757</text>
+  <text x="347.2" y="238" font-size="8.6" fill="#64748B">(134 ext.)</text>
+  <text x="168" y="270" text-anchor="end" font-size="11" font-weight="700" fill="#0F2537">ArtikelSchreiben.com*</text>
+  <text x="168" y="283" text-anchor="end" font-size="9.2" fill="#1B7F5C" font-weight="600">18 ext. Root-Domains</text>
+  <rect x="178" y="259" width="11.8" height="20" fill="#1B7F5C"/>
+  <rect x="189.8" y="259" width="202.3" height="20" fill="#334E68"/>
+  <text x="399.1" y="272" font-size="10" font-weight="700" fill="#0F2537">999</text>
+  <text x="399.1" y="284" font-size="8.6" fill="#64748B">(55 ext.)</text>
+  <text x="44" y="310" font-size="8.8" fill="#64748B">*ArtikelSchreiben.com erreicht GSC-Sample-Limit (999 Zeilen); reale ext. Links ggf. höher (DR 52).</text>
+  <rect x="500" y="86" width="432" height="236" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="516" y="110" font-size="13" font-weight="700" fill="#0F2537">69 Eindeutige Externe Root-Domains</text>
+  <text x="516" y="126" font-size="9.8" fill="#64748B">Darunter 25 verifizierte Tier-1-Trust-Domains (3× Ahrefs DR 52)</text>
+  <text x="516" y="154" font-size="10.5" font-weight="700" fill="#0F2537">Wissenschaft &amp; Behörden</text>
+  <text x="916" y="154" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F2537">10 Domains</text>
+  <rect x="516" y="159" width="400" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="516" y="159" width="58.0" height="8" rx="4" fill="#0F2537"/>
+  <text x="516" y="178" font-size="8.6" fill="#64748B">nih.gov · scholar.google · zenodo.org · academia.edu · mendeley · ssrn · orcid · osf.io</text>
+  <text x="516" y="198" font-size="10.5" font-weight="700" fill="#0F2537">SaaS-Marktplätze &amp; Fachmedien</text>
+  <text x="916" y="198" text-anchor="end" font-size="10.5" font-weight="700" fill="#C59B27">10 Domains</text>
+  <rect x="516" y="203" width="400" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="516" y="203" width="58.0" height="8" rx="4" fill="#C59B27"/>
+  <text x="516" y="222" font-size="8.6" fill="#64748B">saashub.com (Grammarly/Copy.ai) · crunchbase · tracxn · textbroker.de · innogpt.de</text>
+  <text x="516" y="242" font-size="10.5" font-weight="700" fill="#0F2537">KI, Entwickler &amp; Open Source</text>
+  <text x="916" y="242" text-anchor="end" font-size="10.5" font-weight="700" fill="#1B7F5C">5 Domains</text>
+  <rect x="516" y="247" width="400" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="516" y="247" width="29.0" height="8" rx="4" fill="#1B7F5C"/>
+  <text x="516" y="266" font-size="8.6" fill="#64748B">huggingface.co · github.com · sourceforge.net · cpan.org · metacpan.org</text>
+  <text x="516" y="286" font-size="10.5" font-weight="700" fill="#0F2537">Weitere externe Root-Domains</text>
+  <text x="916" y="286" text-anchor="end" font-size="10.5" font-weight="700" fill="#94A3B8">44 Domains</text>
+  <rect x="516" y="291" width="400" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="516" y="291" width="255.1" height="8" rx="4" fill="#94A3B8"/>
+  <text x="516" y="310" font-size="8.6" fill="#64748B">Verzeichnisse, Foren, Fachportale, Blogs (dedupliziert ohne Eigenverbund)</text>
+  <!-- Footer -->
+  <line x1="28" y1="346" x2="932" y2="346" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="366" font-size="9.5" fill="#64748B">Quelle: backlinks-google-console/*.xlsx (18.12.2026). 2.507 GSC-Sample-Links gesamt (2.066 intern / 441 extern; 315 eindeutige ext. URLs; 69 ext. Root-Domains).</text>
+</svg>
+    </div>
+    <div class="grid-3" style="flex:1;">
+      <div class="card navy-accent">
+        <h3>Wissenschaft &amp; Behörden (10)</h3>
+        <p><strong>US-Behörde &amp; Open Science:</strong> <code>data.niaid.nih.gov</code> (NIH), <code>zenodo.org</code> (CERN), <code>scholar.google.com</code>, <code>hs-mittweida.academia.edu</code>, <code>data.mendeley.com</code> (Elsevier), <code>papers.ssrn.com</code>, <code>orcid.org</code>, <code>researchgate.net</code>, <code>osf.io</code>, <code>scholarlykitchen.sspnet.org</code>.</p>
+      </div>
+      <div class="card gold-accent">
+        <h3>SaaS-Marktplätze &amp; Medien (10)</h3>
+        <p><strong>Direkte Wettbewerbs-Listings:</strong> <code>saashub.com</code> (13 Links, u. a. <code>UNAIQUE.NET</code> vs. <strong>Grammarly</strong>, <strong>Copy.ai</strong>, <strong>ProWritingAid</strong>), <code>crunchbase.com</code>, <code>tracxn.com</code>, <code>alternativeto.net</code>, <code>textbroker.de</code>, <code>innogpt.de</code>, <code>medium.com</code>, <code>adviseiq.ai</code>, <code>digitaler-engel.org</code>, <code>muckrack.com</code>.</p>
+      </div>
+      <div class="card em-accent">
+        <h3>KI, Entwickler &amp; Open Source (5)</h3>
+        <p><strong>Technische Autorität:</strong> <code>huggingface.co</code>, <code>github.com</code> (34 Vorkommen), <code>sourceforge.net</code> (112 Vorkommen über alle 3 Domains), <code>cpan.org</code> &amp; <code>metacpan.org</code>. Organisch gewachsene Open-Source- und Forschungs-Referenzen.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 4 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 5: ASSET DEEP DIVE 1/3 ARTIKELSCHREIBER.COM ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Asset Deep Dive 1 / 3</div>
+      <h1>ArtikelSchreiber.com – Historisches Flaggschiff &amp; Backlink-Trust-Anker</h1>
+    </div>
+    <div class="badge">Ahrefs DR 52 · 61 ext. Root-Domains</div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-4">
+      <div class="kpi-tile"><div class="k-lbl">Externe Root-Domains</div><div class="k-val">61 Domains</div><div class="k-sub">252 ext. / 499 Verbund-Links</div></div>
+      <div class="kpi-tile em"><div class="k-lbl">Webalizer 24M (separat)</div><div class="k-val">615.961</div><div class="k-sub">2.398.537 Seiten · 55,9 % Portfolio-Anteil</div></div>
+      <div class="kpi-tile gold"><div class="k-lbl">Webalizer Nov / Dez (18T)</div><div class="k-val">17.522 / 13.087</div><div class="k-sub">Dez 2026: Ø 727 Besuche/Tag</div></div>
+      <div class="kpi-tile"><div class="k-lbl">GSC Web 16M (separat)</div><div class="k-val">505 Klicks</div><div class="k-sub">98.116 Imp. · Bild: 21 Kl. / 13.014 Imp.</div></div>
+    </div>
+
+    <div class="grid-2" style="flex:1;">
+      <div class="card navy-accent">
+        <h3><span class="pill pill-gsc">GSC 16M</span> Sichtbarkeit &amp; SEO-Turnaround-Potenzial</h3>
+        <ul class="clean">
+          <li><strong>Web-Performance (17.08.2025 – 16.12.2026):</strong> 505 Klicks, 98.116 Impressionen, Ø CTR 0,51 %, Ø Pos. 58,07 (85,0 % DACH: DE 364, AT 41, CH 24).</li>
+          <li><strong>Bildsuche separat:</strong> 21 Klicks / 13.014 Impressionen.</li>
+          <li><strong>Relevante KI-/SEO-Keywords mit Basis-Sichtbarkeit:</strong> <code>seo text generator</code> (2.796 Imp.), <code>text generator kostenlos</code> (941 Imp.), <code>text generator deutsch</code> (683 Imp.), <code>blog text generator</code> (249 Imp.), <code>artikel generator</code> (202 Imp.), <code>free unique article generator</code> (175 Imp.).</li>
+          <li><strong>Saubere Kern-URLs:</strong> <code>/en/</code> (6.823 Imp., 21 Klicks), <code>/</code> (4.727 Imp., 20 Klicks), <code>/blogs/</code> (Pos. 8,74), <code>/api/</code> (10 Klicks), <code>/es/</code>, <code>/fr/</code>, <code>/help/</code> (Pos. 2,10).</li>
+          <li><strong>Ehrliche M&amp;A-Diagnose (Werthebel):</strong> Durch historisch gewachsene UGC-Seitenbreite verwässert aktuell das Crawl-Budget. Ein fokussiertes <strong>Content-Pruning</strong> irrelevanter Alt-UGC-Seiten + OnPage-Bündelung auf der DR-52-Domain erschließt unmittelbares Ranking-Potenzial.</li>
+        </ul>
+      </div>
+      <div class="card em-accent">
+        <h3><span class="pill pill-web">Backlinks &amp; Webalizer</span> Exklusive Trust-Signale</h3>
+        <ul class="clean">
+          <li><strong>Exklusive Portfolio-Backlinks nur auf dieser Domain:</strong>
+            <code>scholar.google.com</code>, <code>huggingface.co</code>, <code>textbroker.de</code> (<em>„Was taugt ein SEO-Textgenerator?“</em>), <code>scholarlykitchen.sspnet.org</code>, <code>tracxn.com</code> (2), <code>digitaler-engel.org</code>.</li>
+          <li><strong>Geteilte Tier-1-Quellen:</strong> <code>data.niaid.nih.gov</code>, <code>zenodo.org</code> (2), <code>hs-mittweida.academia.edu</code>, <code>data.mendeley.com</code> (4), <code>papers.ssrn.com</code>, <code>orcid.org</code>, <code>researchgate.net</code>, <code>github.com</code> (15), <code>sourceforge.net</code> (50), <code>crunchbase.com</code>, <code>saashub.com</code> (3).</li>
+          <li><strong>Webalizer Server-Sessions (24M):</strong> 615.961 Besuche (Human-Korridor 59–75 %: 363.417–461.971), 176,3 GB Transfer.</li>
+          <li><strong>Starke Erholung Ende 2026:</strong> Nach dem IgnoreURL-Update (22.08.2026) Anstieg von 8.028 (Sep 26) auf <strong>17.522 Besuche im Nov 2026</strong> und <strong>13.087 in 18 Tagen Dez 2026</strong> (Ø 727/Tag).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 5 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 6: ASSET DEEP DIVE 2/3 UNAIQUE.NET ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Asset Deep Dive 2 / 3</div>
+      <h1>UNAIQUE.NET – Aktiver KI-Search-, Internationalisierungs- &amp; AI-Discovery-Motor</h1>
+    </div>
+    <div class="badge">75,1 % aller GSC Web-Klicks · 376 ChatGPT-Refs</div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-4">
+      <div class="kpi-tile em"><div class="k-lbl">GSC Web-Klicks (16M)</div><div class="k-val">2.459</div><div class="k-sub">229.303 Imp. · CTR 1,07 % · Pos. 27,12</div></div>
+      <div class="kpi-tile"><div class="k-lbl">Webalizer 24M (separat)</div><div class="k-val">388.010</div><div class="k-sub">Nov 26: 17.912 Bes. (Portfolio-#1)</div></div>
+      <div class="kpi-tile gold"><div class="k-lbl">SaaSHub &amp; Trust</div><div class="k-val">30 ext. Root-Dom.</div><div class="k-sub">10&times; SaaSHub (vs. Grammarly/Copy.ai)</div></div>
+      <div class="kpi-tile em"><div class="k-lbl">International &amp; GEO</div><div class="k-val">194 Länder</div><div class="k-sub">/en/ CTR 7,13 % · 376 ChatGPT-Refs</div></div>
+    </div>
+
+    <div class="grid-2-60" style="flex:1;">
+      <div>
+        <h3 style="font-size:9.8pt;margin-bottom:2mm;color:#0F2537;"><span class="pill pill-gsc">GSC Web 16M</span> Top-KI-Keywords &amp; Quick-Wins auf UNAIQUE.NET</h3>
+        <table>
+          <thead>
+            <tr><th>Suchanfrage (KI-/Text-Segment, bereinigt)</th><th class="num">Klicks</th><th class="num">Imp.</th><th class="num">CTR</th><th class="num">Ø Pos.</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ki text generator kostenlos ohne anmeldung</strong></td><td class="num"><strong>539</strong></td><td class="num"><strong>25.436</strong></td><td class="num">2,12 %</td><td class="num"><strong>7,62</strong></td></tr>
+            <tr><td><strong>unaique</strong> (Brand-Nachfrage)</td><td class="num"><strong>79</strong></td><td class="num">156</td><td class="num"><strong>50,64 %</strong></td><td class="num"><strong>1,38</strong></td></tr>
+            <tr><td>ki geschichte schreiben ohne anmeldung</td><td class="num">65</td><td class="num">940</td><td class="num">6,91 %</td><td class="num">8,01</td></tr>
+            <tr><td><strong>ki text generator</strong></td><td class="num">61</td><td class="num"><strong>7.826</strong></td><td class="num">0,78 %</td><td class="num">20,01</td></tr>
+            <tr><td><strong>ki text generator kostenlos</strong></td><td class="num">47</td><td class="num"><strong>7.824</strong></td><td class="num">0,60 %</td><td class="num">10,53</td></tr>
+            <tr><td>ki-texte schreiben kostenlos</td><td class="num">35</td><td class="num">1.102</td><td class="num">3,18 %</td><td class="num">12,27</td></tr>
+            <tr><td>ki text schreiben</td><td class="num">32</td><td class="num">3.918</td><td class="num">0,82 %</td><td class="num">23,41</td></tr>
+            <tr><td>ki text erstellen kostenlos ohne anmeldung</td><td class="num">29</td><td class="num">1.060</td><td class="num">2,74 %</td><td class="num">6,58</td></tr>
+            <tr><td>ki text generator deutsch kostenlos</td><td class="num">24</td><td class="num">2.109</td><td class="num">1,14 %</td><td class="num">10,08</td></tr>
+            <tr><td>text generator deutsch</td><td class="num">4</td><td class="num">6.513</td><td class="num">0,06 %</td><td class="num">20,82</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card em-accent" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3>Strategische Stärken von UNAIQUE.NET</h3>
+          <ul class="clean">
+            <li><strong>Internationale Skalierbarkeit:</strong> DACH 80,2 % (1.971 Kl.) + International 19,8 % (488 Kl., u. a. USA 94, UK 38, IT 29, FR 26). <code>/en/</code> erzielt <strong>125 Klicks bei 7,13 % CTR</strong> (Pos. 11,98).</li>
+            <li><strong>SaaSHub- &amp; Branchen-Autorität:</strong> 10 verifizierte <code>saashub.com</code>-Links (Vergleiche mit <strong>Grammarly, Copy.ai, ProWritingAid</strong>) + <code>crunchbase.com</code>, <code>alternativeto.net</code>, <code>innogpt.de</code>, <code>medium.com</code>, <code>nih.gov</code>, <code>zenodo.org</code>.</li>
+            <li><strong>Organische AI-Discovery (Webalizer):</strong> <strong>376 direkte Referral-Besuche von <code>chatgpt.com</code></strong> in 24M belegen Sichtbarkeit in LLM-Antworten.</li>
+            <li><strong>Starke Basis-URLs &amp; Snippets:</strong> Startseite <code>/</code> (1.657 Kl. / 150.327 Imp.), <code>/en/</code> (125 Kl.), B2B-Vorlagen (z. B. <em>Dankschreiben Business</em> 11.705 Imp.), Rezensions-Snippet aktiv. Bildsuche separat: 11 Kl. / 8.723 Imp.</li>
+          </ul>
+        </div>
+        <div class="note-bar em" style="margin-top:2mm;">
+          <strong>Sofort-Hebel:</strong> Bereits 1–3 Plätze Ranking-Gewinn bei <em>ki text generator kostenlos</em> (Pos. 10,5) &amp; <em>ki text generator</em> (Pos. 20,0) vervielfachen den organischen SaaS-Signup-Funnel.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 6 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 7: ASSET DEEP DIVE 3/3 ARTIKELSCHREIBEN.COM + QUICK WINS ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Asset Deep Dive 3 / 3 &amp; Portfolio Quick-Wins</div>
+      <h1>ArtikelSchreiben.com – Exact-Match-Komplementär &amp; Seite-1-Sprungbrett</h1>
+    </div>
+    <div class="badge">DR 52 · Rezensions-Snippet · Pos. 11,03 Money-Keyword</div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2-40" style="flex:1;align-items:stretch;">
+      <div class="card gold-accent" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3>Profil ArtikelSchreiben.com (GSC &amp; Webalizer getrennt)</h3>
+          <ul class="clean">
+            <li><strong>Markenschutz &amp; Co-Ranking:</strong> Sichert die Verb-Schreibweise neben <code>ArtikelSchreiber.com</code>. Rankt für <code>ki text generator kostenlos ohne anmeldung</code> auf <strong>Pos. 11,03 (8.749 Imp., 88 Klicks)</strong> – direkt hinter <code>UNAIQUE.NET</code> (Pos. 7,62)!</li>
+            <li><strong>GSC Web (16M):</strong> 309 Klicks / 92.722 Imp. (Startseite <code>/</code> allein 202 Kl. / 83.507 Imp.; Ø Pos. 49,85; DACH 71,8 %). Bildsuche separat: 0 Kl. / 826 Imp.</li>
+            <li><strong>Aktives Rezensions-Snippet:</strong> <strong>53 Klicks / 4.552 Imp.</strong> (CTR 1,16 %) in den Google-SERPs.</li>
+            <li><strong>Weitere Pos.-7–30 Quick-Wins:</strong> <code>ki text erstellen kostenlos ohne anmeldung</code> (Pos. 8,73, 463 Imp.), <code>ki zeitungsartikel erstellen</code> (Pos. 7,02, 275 Imp.), <code>seo text generator kostenlos</code> (Pos. 25,52, 813 Imp.), <code>artikel generator</code> (Pos. 28,81, 308 Imp.).</li>
+            <li><strong>Backlinks (GSC):</strong> 999 Sample-Links (Cap erreicht: 944 intern / 55 extern, 18 ext. Root-Dom. inkl. <code>nih.gov</code>, <code>zenodo.org</code>, <code>osf.io</code>, <code>cpan.org</code>, <code>github.com</code>, <code>sourceforge.net</code>).</li>
+            <li><strong>Webalizer (separat):</strong> 24M: <strong>97.447 Besuche</strong> (204.943 Seiten) · Nov 2026: 4.205 Bes. · Dez 26 (18T): 2.331 Bes.</li>
+          </ul>
+        </div>
+        <div class="note-bar">
+          <strong>Portfolio-Doppelbesetzung:</strong> Zusammen <strong>34.246 Impressionen &amp; 627 Klicks</strong> allein auf dem Haupt-Money-Keyword <em>ki text generator kostenlos ohne anmeldung</em>.
+        </div>
+      </div>
+      <div class="chart-box" style="height:100%;">
+        <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" style="background:#FFFFFF;font-family:Segoe UI, Inter, Helvetica Neue, Arial, sans-serif;">
+  <rect x="0" y="0" width="960" height="440" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0F2537"/>
+  <text x="28" y="34" font-size="17" font-weight="700" fill="#0F2537">Top-10 SEO Quick-Wins im KI-/Text-Segment (Position 7–30, GSC Web 16M)</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">Hochvolumige kommerzielle Keywords unmittelbar vor bzw. auf Seite 1 — gezielter OnPage-/CTR-Hebel ab Tag 1 (bereinigt um Off-Topic/UGC)</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="610" y="74" width="11" height="11" rx="2" fill="#1B7F5C"/>
+  <text x="626" y="84" font-size="10.5" font-weight="600" fill="#334E68">UNAIQUE.NET</text>
+  <rect x="740" y="74" width="11" height="11" rx="2" fill="#C59B27"/>
+  <text x="756" y="84" font-size="10.5" font-weight="600" fill="#334E68">ArtikelSchreiben.com</text>
+  <text x="28" y="98" font-size="10" font-weight="700" fill="#64748B">KI- / TEXT-KEYWORD (POSITION 7–30)</text>
+  <text x="372" y="98" font-size="10" font-weight="700" fill="#64748B">IMPRESSIONEN (16M GSC WEB)</text>
+  <text x="790" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B">Ø POS.</text>
+  <text x="875" y="98" text-anchor="end" font-size="10" font-weight="700" fill="#64748B">KLICKS</text>
+  <line x1="28" y1="104" x2="932" y2="104" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="34" y="128" font-size="10.8" font-weight="600" fill="#0F2537">ki text generator kostenlos ohne anmeldung</text>
+  <rect x="372" y="117" width="340.0" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="720.0" y="129" font-size="10.5" font-weight="700" fill="#0F2537">25.436</text>
+  <rect x="760" y="116" width="60" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="790" y="128.5" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Pos. 7,6</text>
+  <text x="875" y="129" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">539</text>
+  <text x="926" y="128" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <rect x="28" y="138" width="904" height="28" fill="#F8FAFC"/>
+  <text x="34" y="156" font-size="10.8" font-weight="600" fill="#0F2537">ki text generator kostenlos ohne anmeldung</text>
+  <rect x="372" y="145" width="116.9" height="16" rx="3" fill="#C59B27"/>
+  <text x="496.9" y="157" font-size="10.5" font-weight="700" fill="#0F2537">8.749</text>
+  <rect x="760" y="144" width="60" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="790" y="156.5" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Pos. 11,0</text>
+  <text x="875" y="157" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">88</text>
+  <text x="926" y="156" text-anchor="end" font-size="8.8" font-weight="700" fill="#C59B27">ASN</text>
+  <text x="34" y="184" font-size="10.8" font-weight="600" fill="#0F2537">ki text generator</text>
+  <rect x="372" y="173" width="104.6" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="484.6" y="185" font-size="10.5" font-weight="700" fill="#0F2537">7.826</text>
+  <rect x="760" y="172" width="60" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="790" y="184.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Pos. 20,0</text>
+  <text x="875" y="185" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">61</text>
+  <text x="926" y="184" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <rect x="28" y="194" width="904" height="28" fill="#F8FAFC"/>
+  <text x="34" y="212" font-size="10.8" font-weight="600" fill="#0F2537">ki text generator kostenlos</text>
+  <rect x="372" y="201" width="104.6" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="484.6" y="213" font-size="10.5" font-weight="700" fill="#0F2537">7.824</text>
+  <rect x="760" y="200" width="60" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="790" y="212.5" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Pos. 10,5</text>
+  <text x="875" y="213" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">47</text>
+  <text x="926" y="212" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <text x="34" y="240" font-size="10.8" font-weight="600" fill="#0F2537">text generator deutsch</text>
+  <rect x="372" y="229" width="87.1" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="467.1" y="241" font-size="10.5" font-weight="700" fill="#0F2537">6.513</text>
+  <rect x="760" y="228" width="60" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="790" y="240.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Pos. 20,8</text>
+  <text x="875" y="241" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">4</text>
+  <text x="926" y="240" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <rect x="28" y="250" width="904" height="28" fill="#F8FAFC"/>
+  <text x="34" y="268" font-size="10.8" font-weight="600" fill="#0F2537">text generator kostenlos</text>
+  <rect x="372" y="257" width="73.0" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="453.0" y="269" font-size="10.5" font-weight="700" fill="#0F2537">5.458</text>
+  <rect x="760" y="256" width="60" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="790" y="268.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Pos. 23,7</text>
+  <text x="875" y="269" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">2</text>
+  <text x="926" y="268" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <text x="34" y="296" font-size="10.8" font-weight="600" fill="#0F2537">ki text schreiben</text>
+  <rect x="372" y="285" width="52.4" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="432.4" y="297" font-size="10.5" font-weight="700" fill="#0F2537">3.918</text>
+  <rect x="760" y="284" width="60" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="790" y="296.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Pos. 23,4</text>
+  <text x="875" y="297" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">32</text>
+  <text x="926" y="296" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <rect x="28" y="306" width="904" height="28" fill="#F8FAFC"/>
+  <text x="34" y="324" font-size="10.8" font-weight="600" fill="#0F2537">ki text generator deutsch kostenlos</text>
+  <rect x="372" y="313" width="28.2" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="408.2" y="325" font-size="10.5" font-weight="700" fill="#0F2537">2.109</text>
+  <rect x="760" y="312" width="60" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="790" y="324.5" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Pos. 10,1</text>
+  <text x="875" y="325" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">24</text>
+  <text x="926" y="324" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <text x="34" y="352" font-size="10.8" font-weight="600" fill="#0F2537">ki text generator online</text>
+  <rect x="372" y="341" width="21.9" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="401.9" y="353" font-size="10.5" font-weight="700" fill="#0F2537">1.638</text>
+  <rect x="760" y="340" width="60" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="790" y="352.5" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Pos. 12,0</text>
+  <text x="875" y="353" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">0</text>
+  <text x="926" y="352" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <rect x="28" y="362" width="904" height="28" fill="#F8FAFC"/>
+  <text x="34" y="380" font-size="10.8" font-weight="600" fill="#0F2537">text generator deutsch kostenlos</text>
+  <rect x="372" y="369" width="15.1" height="16" rx="3" fill="#1B7F5C"/>
+  <text x="395.1" y="381" font-size="10.5" font-weight="700" fill="#0F2537">1.128</text>
+  <rect x="760" y="368" width="60" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="790" y="380.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Pos. 13,8</text>
+  <text x="875" y="381" text-anchor="end" font-size="10.8" font-weight="600" fill="#334E68">2</text>
+  <text x="926" y="380" text-anchor="end" font-size="8.8" font-weight="700" fill="#1B7F5C">UNQ</text>
+  <!-- Footer -->
+  <line x1="28" y1="406" x2="932" y2="406" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="426" font-size="9.5" fill="#64748B">Quelle: traffic-google-console/* (17.08.2025 – 16.12.2026). UNQ = UNAIQUE.NET, ASN = ArtikelSchreiben.com. Grün = Pos. ≤ 12 (Seite-1-Schwelle).</text>
+</svg>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 7 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 8: TRAFFIC-TRANSPARENZ WEBALIZER 24M ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Traffic-Transparenz (Webalizer)</div>
+      <h1>24-Monats-Verlauf der Server-Sessions &amp; Referrer-Aufschlüsselung</h1>
+    </div>
+    <div class="badge">Strikt getrennt von GSC · 59–75 % Human-Anteil</div>
+  </div>
+  <div class="slide-body">
+    <div class="chart-box" style="max-height:79mm;">
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 448" width="960" height="448" style="background:#FFFFFF;font-family:Segoe UI, Inter, Helvetica Neue, Arial, sans-serif;">
+  <rect x="0" y="0" width="960" height="448" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="959" height="447" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0F2537"/>
+  <text x="28" y="34" font-size="17" font-weight="700" fill="#0F2537">Webalizer Server-Sessions im 24-Monats-Verlauf (Jan 2025 – 18. Dez 2026)</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">Monatliche Besuche je Domain (Nginx-Serverlogs, Stone Steps Webalizer) — strikt getrennt von Google Search Console Klicks</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="465" y="74" width="11" height="11" rx="2" fill="#0F2537"/>
+  <text x="481" y="84" font-size="10.5" font-weight="600" fill="#334E68">ArtikelSchreiber.com</text>
+  <rect x="620" y="74" width="11" height="11" rx="2" fill="#1B7F5C"/>
+  <text x="636" y="84" font-size="10.5" font-weight="600" fill="#334E68">UNAIQUE.NET</text>
+  <rect x="775" y="74" width="11" height="11" rx="2" fill="#C59B27"/>
+  <text x="791" y="84" font-size="10.5" font-weight="600" fill="#334E68">ArtikelSchreiben.com</text>
+  <line x1="78" y1="324.0" x2="918" y2="324.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="328.0" text-anchor="end" font-size="10" fill="#64748B">0</text>
+  <line x1="78" y1="285.3" x2="918" y2="285.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="289.3" text-anchor="end" font-size="10" fill="#64748B">20k</text>
+  <line x1="78" y1="246.7" x2="918" y2="246.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="250.7" text-anchor="end" font-size="10" fill="#64748B">40k</text>
+  <line x1="78" y1="208.0" x2="918" y2="208.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="212.0" text-anchor="end" font-size="10" fill="#64748B">60k</text>
+  <line x1="78" y1="169.3" x2="918" y2="169.3" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="173.3" text-anchor="end" font-size="10" fill="#64748B">80k</text>
+  <line x1="78" y1="130.7" x2="918" y2="130.7" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="134.7" text-anchor="end" font-size="10" fill="#64748B">100k</text>
+  <line x1="78" y1="92.0" x2="918" y2="92.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="68" y="96.0" text-anchor="end" font-size="10" fill="#64748B">120k</text>
+  <line x1="772.8" y1="98" x2="772.8" y2="324" stroke="#C59B27" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <rect x="647.8" y="96" width="215" height="32" rx="4" fill="#FFFBEB" stroke="#C59B27" stroke-width="1"/>
+  <text x="654.8" y="110" font-size="9.5" font-weight="700" fill="#0F2537">22.08.2026: IgnoreURL-Bereinigung</text>
+  <text x="654.8" y="122" font-size="8.8" fill="#334E68">Filterung von /js, /css, /ajax, Spam-URLs</text>
+  <rect x="83.6" y="308.7" width="23.8" height="15.3" fill="#0F2537" opacity="1.0"/>
+  <rect x="83.6" y="274.2" width="23.8" height="34.5" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="83.6" y="270.5" width="23.8" height="3.7" fill="#C59B27" opacity="1.0"/>
+  <text x="95.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Jan 25</text>
+  <rect x="118.6" y="309.1" width="23.8" height="14.9" fill="#0F2537" opacity="1.0"/>
+  <rect x="118.6" y="283.9" width="23.8" height="25.1" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="118.6" y="281.4" width="23.8" height="2.5" fill="#C59B27" opacity="1.0"/>
+  <rect x="153.6" y="298.8" width="23.8" height="25.2" fill="#0F2537" opacity="1.0"/>
+  <rect x="153.6" y="274.6" width="23.8" height="24.3" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="153.6" y="271.8" width="23.8" height="2.8" fill="#C59B27" opacity="1.0"/>
+  <text x="165.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Mär 25</text>
+  <rect x="188.6" y="285.8" width="23.8" height="38.2" fill="#0F2537" opacity="1.0"/>
+  <rect x="188.6" y="260.1" width="23.8" height="25.6" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="188.6" y="257.0" width="23.8" height="3.1" fill="#C59B27" opacity="1.0"/>
+  <rect x="223.6" y="257.5" width="23.8" height="66.5" fill="#0F2537" opacity="1.0"/>
+  <rect x="223.6" y="225.7" width="23.8" height="31.8" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="223.6" y="221.4" width="23.8" height="4.3" fill="#C59B27" opacity="1.0"/>
+  <text x="235.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Mai 25</text>
+  <rect x="258.6" y="286.9" width="23.8" height="37.1" fill="#0F2537" opacity="1.0"/>
+  <rect x="258.6" y="254.6" width="23.8" height="32.3" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="258.6" y="250.3" width="23.8" height="4.3" fill="#C59B27" opacity="1.0"/>
+  <rect x="293.6" y="246.5" width="23.8" height="77.5" fill="#0F2537" opacity="1.0"/>
+  <rect x="293.6" y="208.8" width="23.8" height="37.7" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="293.6" y="201.2" width="23.8" height="7.7" fill="#C59B27" opacity="1.0"/>
+  <text x="305.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Jul 25</text>
+  <rect x="328.6" y="245.9" width="23.8" height="78.1" fill="#0F2537" opacity="1.0"/>
+  <rect x="328.6" y="209.6" width="23.8" height="36.3" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="328.6" y="198.3" width="23.8" height="11.3" fill="#C59B27" opacity="1.0"/>
+  <rect x="363.6" y="228.6" width="23.8" height="95.4" fill="#0F2537" opacity="1.0"/>
+  <rect x="363.6" y="192.5" width="23.8" height="36.1" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="363.6" y="179.2" width="23.8" height="13.3" fill="#C59B27" opacity="1.0"/>
+  <text x="375.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Sep 25</text>
+  <rect x="398.6" y="208.9" width="23.8" height="115.1" fill="#0F2537" opacity="1.0"/>
+  <rect x="398.6" y="163.0" width="23.8" height="45.8" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="398.6" y="149.5" width="23.8" height="13.6" fill="#C59B27" opacity="1.0"/>
+  <rect x="433.6" y="173.8" width="23.8" height="150.2" fill="#0F2537" opacity="1.0"/>
+  <rect x="433.6" y="116.9" width="23.8" height="56.9" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="433.6" y="98.7" width="23.8" height="18.2" fill="#C59B27" opacity="1.0"/>
+  <text x="445.5" y="93.7" text-anchor="middle" font-size="9" font-weight="700" fill="#0F2537">116,5k</text>
+  <text x="445.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Nov 25</text>
+  <rect x="468.6" y="208.8" width="23.8" height="115.2" fill="#0F2537" opacity="1.0"/>
+  <rect x="468.6" y="154.4" width="23.8" height="54.4" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="468.6" y="134.7" width="23.8" height="19.7" fill="#C59B27" opacity="1.0"/>
+  <rect x="503.6" y="244.4" width="23.8" height="79.6" fill="#0F2537" opacity="1.0"/>
+  <rect x="503.6" y="188.6" width="23.8" height="55.8" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="503.6" y="168.3" width="23.8" height="20.3" fill="#C59B27" opacity="1.0"/>
+  <text x="515.5" y="163.3" text-anchor="middle" font-size="9" font-weight="700" fill="#0F2537">80,5k</text>
+  <text x="515.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Jan 26</text>
+  <rect x="538.6" y="285.0" width="23.8" height="39.0" fill="#0F2537" opacity="1.0"/>
+  <rect x="538.6" y="251.8" width="23.8" height="33.2" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="538.6" y="242.6" width="23.8" height="9.3" fill="#C59B27" opacity="1.0"/>
+  <rect x="573.6" y="296.9" width="23.8" height="27.1" fill="#0F2537" opacity="1.0"/>
+  <rect x="573.6" y="278.7" width="23.8" height="18.3" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="573.6" y="273.3" width="23.8" height="5.3" fill="#C59B27" opacity="1.0"/>
+  <text x="585.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Mär 26</text>
+  <rect x="608.6" y="303.6" width="23.8" height="20.4" fill="#0F2537" opacity="1.0"/>
+  <rect x="608.6" y="283.9" width="23.8" height="19.7" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="608.6" y="278.5" width="23.8" height="5.3" fill="#C59B27" opacity="1.0"/>
+  <rect x="643.6" y="287.4" width="23.8" height="36.6" fill="#0F2537" opacity="1.0"/>
+  <rect x="643.6" y="263.2" width="23.8" height="24.2" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="643.6" y="256.3" width="23.8" height="6.8" fill="#C59B27" opacity="1.0"/>
+  <text x="655.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Mai 26</text>
+  <rect x="678.6" y="304.6" width="23.8" height="19.4" fill="#0F2537" opacity="1.0"/>
+  <rect x="678.6" y="277.6" width="23.8" height="27.0" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="678.6" y="271.6" width="23.8" height="6.0" fill="#C59B27" opacity="1.0"/>
+  <rect x="713.6" y="291.3" width="23.8" height="32.7" fill="#0F2537" opacity="1.0"/>
+  <rect x="713.6" y="267.8" width="23.8" height="23.5" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="713.6" y="262.2" width="23.8" height="5.6" fill="#C59B27" opacity="1.0"/>
+  <text x="725.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Jul 26</text>
+  <rect x="748.6" y="305.8" width="23.8" height="18.2" fill="#0F2537" opacity="1.0"/>
+  <rect x="748.6" y="289.7" width="23.8" height="16.1" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="748.6" y="285.8" width="23.8" height="3.9" fill="#C59B27" opacity="1.0"/>
+  <rect x="783.6" y="308.5" width="23.8" height="15.5" fill="#0F2537" opacity="1.0"/>
+  <rect x="783.6" y="292.6" width="23.8" height="15.9" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="783.6" y="288.6" width="23.8" height="3.9" fill="#C59B27" opacity="1.0"/>
+  <text x="795.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Sep 26</text>
+  <rect x="818.6" y="309.6" width="23.8" height="14.4" fill="#0F2537" opacity="1.0"/>
+  <rect x="818.6" y="288.8" width="23.8" height="20.8" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="818.6" y="284.1" width="23.8" height="4.7" fill="#C59B27" opacity="1.0"/>
+  <rect x="853.6" y="290.1" width="23.8" height="33.9" fill="#0F2537" opacity="1.0"/>
+  <rect x="853.6" y="255.5" width="23.8" height="34.6" fill="#1B7F5C" opacity="1.0"/>
+  <rect x="853.6" y="247.4" width="23.8" height="8.1" fill="#C59B27" opacity="1.0"/>
+  <text x="865.5" y="242.4" text-anchor="middle" font-size="9" font-weight="700" fill="#0F2537">39,6k</text>
+  <text x="865.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Nov 26</text>
+  <rect x="888.6" y="298.7" width="23.8" height="25.3" fill="#0F2537" opacity="0.78"/>
+  <rect x="888.6" y="278.6" width="23.8" height="20.1" fill="#1B7F5C" opacity="0.78"/>
+  <rect x="888.6" y="274.1" width="23.8" height="4.5" fill="#C59B27" opacity="0.78"/>
+  <text x="900.5" y="269.1" text-anchor="middle" font-size="9" font-weight="700" fill="#0F2537">25,8k*</text>
+  <text x="900.5" y="340" text-anchor="middle" font-size="9.5" fill="#334E68">Dez 26*</text>
+  <rect x="78.0" y="354" width="202.5" height="46" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="88.0" y="368" font-size="9" font-weight="600" fill="#64748B">24M Server-Sessions</text>
+  <text x="88.0" y="384" font-size="13" font-weight="700" fill="#0F2537">1.101.418</text>
+  <text x="88.0" y="396" font-size="8.5" fill="#334E68">Ø 1.536,1 / Tag (717 Tage)</text>
+  <rect x="290.5" y="354" width="202.5" height="46" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="300.5" y="368" font-size="9" font-weight="600" fill="#64748B">Human-Korridor (59–75 %)</text>
+  <text x="300.5" y="384" font-size="13" font-weight="700" fill="#0F2537">649.837 – 826.064</text>
+  <text x="300.5" y="396" font-size="8.5" fill="#334E68">gem. Session-Analyse (59–75 %)</text>
+  <rect x="503.0" y="354" width="202.5" height="46" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="513.0" y="368" font-size="9" font-weight="600" fill="#64748B">Nov 2026 (Vollmonat)</text>
+  <text x="513.0" y="384" font-size="13" font-weight="700" fill="#0F2537">39.639</text>
+  <text x="513.0" y="396" font-size="8.5" fill="#334E68">Ø 1.321,3 / Tag (72,7 % Browser)</text>
+  <rect x="715.5" y="354" width="202.5" height="46" rx="5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="725.5" y="368" font-size="9" font-weight="600" fill="#64748B">*Dez 2026 (01.–18.12.)</text>
+  <text x="725.5" y="384" font-size="13" font-weight="700" fill="#0F2537">25.800</text>
+  <text x="725.5" y="396" font-size="8.5" fill="#334E68">Ø 1.433,3 / Tag (Teilmonat, 18T)</text>
+  <!-- Footer -->
+  <line x1="28" y1="414" x2="932" y2="414" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="434" font-size="9.5" fill="#64748B">Quelle: webalizer/*/index.html (Stand: 18.12.2026, 09:30 CET). *Dez 2026 = Teilmonat (01.–18.12.2026). Human-Anteil 59–75 % gemäß Session-Analyse.</text>
+</svg>
+    </div>
+    <div class="grid-2" style="flex:1;">
+      <div class="card">
+        <h3>Referrer-Herkunft (24M, ref_*.csv + Direct)</h3>
+        <table style="font-size:7.6pt;">
+          <tr><td><strong>Direct / ohne HTTP-Referer</strong> (Type-In, Bookmarks, Stripping)</td><td class="num"><strong>880.122</strong> (79,9 %)</td></tr>
+          <tr><td>Eigenes Domain- &amp; Betreiber-Verbundnetz (via <code>.conf</code> getrennt)</td><td class="num">187.565 (17,0 %)</td></tr>
+          <tr><td>Google (HTTP-Referer; maßgeblich ist GSC)</td><td class="num">26.481 (2,4 %)</td></tr>
+          <tr><td>Echte Dritt-Referrals / Nicht-Google-SUMA / KI-Assistenten</td><td class="num">3.778 / 3.074 / <strong>398</strong></td></tr>
+        </table>
+      </div>
+      <div class="card gold-accent">
+        <h3>Technische Ehrlichkeit in der Due Diligence</h3>
+        <p><strong>Warum der Rückgang ab Aug 2026?</strong> Am <strong>22.08.2026</strong> wurden in den Webalizer-Konfigurationen strenge <code>IgnoreURL</code>-Filter (<code>/js/*</code>, <code>/css/*</code>, <code>/ajax/*</code>, <code>/blog/*</code>, <code>*!*</code>) aktiviert. Die Zahlen ab Sep 2026 sind dadurch <strong>sauberer als 2025</strong> – und zogen im Nov 2026 wieder auf <strong>39.639 Besuche</strong> (Ø 1.321/Tag) sowie Dez 2026 (18T) auf Ø <strong>1.433/Tag</strong> an.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 8 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 9: SESSION-QUALITÄT & KI-ÖKOSYSTEM ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Session-Qualität &amp; Geo-Struktur</div>
+      <h1>59–75 % Human-Sessions, KI-Crawler-Sichtbarkeit &amp; 80,1 % DACH-Fokus (GSC)</h1>
+    </div>
+    <div class="badge">Plausibilisierte Traffic-Qualität</div>
+  </div>
+  <div class="slide-body">
+    <div class="chart-box" style="max-height:79mm;">
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" width="960" height="405" style="background:#FFFFFF;font-family:Segoe UI, Inter, Helvetica Neue, Arial, sans-serif;">
+  <rect x="0" y="0" width="960" height="405" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="959" height="404" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0F2537"/>
+  <text x="28" y="34" font-size="17" font-weight="700" fill="#0F2537">Traffic-Transparenz: Browser- vs. Bot-Anteil, KI-Crawler &amp; GSC-Länderfokus</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">Ehrliche Aufschlüsselung der Webalizer-Serverlogs (links/oben rechts) strikt getrennt von der GSC-Geo-Auswertung (unten rechts)</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="86" width="470" height="260" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="44" y="110" font-size="13" font-weight="700" fill="#0F2537">Webalizer User-Agent-Qualität (Top-100 UAs)</text>
+  <text x="44" y="126" font-size="9.8" fill="#64748B">Anstieg auf 72,7–74,0 % Browser-Anteil nach Bot-Filterung (bestätigt 59–75 % Human-Korridor)</text>
+  <rect x="44" y="136" width="10" height="10" rx="2" fill="#1B7F5C"/>
+  <text x="58" y="145" font-size="9.5" font-weight="600" fill="#334E68">Standard-Browser</text>
+  <rect x="170.0" y="136" width="10" height="10" rx="2" fill="#334E68"/>
+  <text x="184.0" y="145" font-size="9.5" font-weight="600" fill="#334E68">Such-/Feed-/Tech-Bots</text>
+  <rect x="326.0" y="136" width="10" height="10" rx="2" fill="#C59B27"/>
+  <text x="340.0" y="145" font-size="9.5" font-weight="600" fill="#334E68">KI-Crawler</text>
+  <rect x="416.0" y="136" width="10" height="10" rx="2" fill="#94A3B8"/>
+  <text x="430.0" y="145" font-size="9.5" font-weight="600" fill="#334E68">Sonstige</text>
+  <text x="135" y="180" text-anchor="end" font-size="10.2" font-weight="700" fill="#0F2537">24M Gesamt</text>
+  <rect x="143" y="167" width="115.8" height="21" fill="#1B7F5C"/>
+  <rect x="258.8" y="167" width="157.4" height="21" fill="#334E68"/>
+  <rect x="416.2" y="167" width="47.5" height="21" fill="#C59B27"/>
+  <rect x="463.8" y="167" width="9.2" height="21" fill="#94A3B8"/>
+  <text x="200.9" y="181" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">35,1 %</text>
+  <text x="337.5" y="181" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FFFFFF">47,7 %</text>
+  <text x="440.0" y="181" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F2537">14,4%</text>
+  <text x="135" y="218" text-anchor="end" font-size="10.2" font-weight="700" fill="#0F2537">6M (Jun–Nov 26)</text>
+  <rect x="143" y="205" width="156.4" height="21" fill="#1B7F5C"/>
+  <rect x="299.4" y="205" width="146.2" height="21" fill="#334E68"/>
+  <rect x="445.6" y="205" width="17.2" height="21" fill="#C59B27"/>
+  <rect x="462.8" y="205" width="10.2" height="21" fill="#94A3B8"/>
+  <text x="221.2" y="219" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">47,4 %</text>
+  <text x="372.5" y="219" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FFFFFF">44,3 %</text>
+  <text x="135" y="256" text-anchor="end" font-size="10.2" font-weight="700" fill="#0F2537">Nov 2026 (Voll)</text>
+  <rect x="143" y="243" width="239.9" height="21" fill="#1B7F5C"/>
+  <rect x="382.9" y="243" width="73.9" height="21" fill="#334E68"/>
+  <rect x="456.8" y="243" width="14.2" height="21" fill="#C59B27"/>
+  <rect x="471.0" y="243" width="2.0" height="21" fill="#94A3B8"/>
+  <text x="263.0" y="257" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">72,7 %</text>
+  <text x="419.9" y="257" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FFFFFF">22,4 %</text>
+  <text x="135" y="294" text-anchor="end" font-size="10.2" font-weight="700" fill="#0F2537">Dez 2026 (18T)</text>
+  <rect x="143" y="281" width="244.2" height="21" fill="#1B7F5C"/>
+  <rect x="387.2" y="281" width="72.9" height="21" fill="#334E68"/>
+  <rect x="460.1" y="281" width="11.2" height="21" fill="#C59B27"/>
+  <rect x="471.4" y="281" width="1.6" height="21" fill="#94A3B8"/>
+  <text x="265.1" y="295" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">74,0 %</text>
+  <text x="423.7" y="295" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FFFFFF">22,1 %</text>
+  <rect x="514" y="86" width="418" height="260" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="530" y="110" font-size="13" font-weight="700" fill="#0F2537">KI-Ökosystem-Sichtbarkeit (24M Webalizer)</text>
+  <text x="530" y="126" font-size="9.8" fill="#64748B">134.584 KI-Crawler-Besuche (24M) + 398 KI-Assistent-Referrals (davon 386 ChatGPT)</text>
+  <text x="644" y="152" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">Meta-ExternalAgent</text>
+  <rect x="652" y="142" width="185.0" height="14" rx="2" fill="#0F2537"/>
+  <text x="843.0" y="153" font-size="9.8" font-weight="700" fill="#334E68">34.221</text>
+  <text x="644" y="176" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">Amazonbot</text>
+  <rect x="652" y="166" width="160.9" height="14" rx="2" fill="#C59B27"/>
+  <text x="818.9" y="177" font-size="9.8" font-weight="700" fill="#334E68">29.757</text>
+  <text x="644" y="200" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">ChatGPT-User</text>
+  <rect x="652" y="190" width="109.1" height="14" rx="2" fill="#0F2537"/>
+  <text x="767.1" y="201" font-size="9.8" font-weight="700" fill="#334E68">20.188</text>
+  <text x="644" y="224" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">PetalBot</text>
+  <rect x="652" y="214" width="108.8" height="14" rx="2" fill="#C59B27"/>
+  <text x="766.8" y="225" font-size="9.8" font-weight="700" fill="#334E68">20.134</text>
+  <text x="644" y="248" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">OAI-SearchBot</text>
+  <rect x="652" y="238" width="72.1" height="14" rx="2" fill="#0F2537"/>
+  <text x="730.1" y="249" font-size="9.8" font-weight="700" fill="#334E68">13.340</text>
+  <text x="644" y="272" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">ClaudeBot</text>
+  <rect x="652" y="262" width="34.9" height="14" rx="2" fill="#C59B27"/>
+  <text x="692.9" y="273" font-size="9.8" font-weight="700" fill="#334E68">6.453</text>
+  <line x1="530" y1="284" x2="916" y2="284" stroke="#E2E8F0"/>
+  <text x="530" y="299" font-size="10" font-weight="700" fill="#0F2537">GSC Web Länderverteilung (16M, separat):</text>
+  <rect x="530" y="305" width="309.2" height="18" rx="3" fill="#0F2537"/>
+  <rect x="839.2" y="305" width="76.8" height="18" rx="3" fill="#1B7F5C"/>
+  <text x="684.6" y="318" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">DACH 80,1 % (2.622 Klicks)</text>
+  <text x="877.6" y="318" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">Intl. 19,9 %</text>
+  <!-- Footer -->
+  <line x1="28" y1="371" x2="932" y2="371" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="391" font-size="9.5" fill="#64748B">Quellen: webalizer/*/usage_*.html &amp; ref_*.csv (Stand: 18.12.2026) sowie traffic-google-console/* (16M Web, 17.08.2025 – 16.12.2026).</text>
+</svg>
+    </div>
+    <div class="grid-3" style="flex:1;">
+      <div class="card em-accent">
+        <h3>Human-Anteil 59–75 % bestätigt</h3>
+        <p>Die vertiefende Session-Analyse weist <strong>59–75 % echte menschliche Browsing-Sessions</strong> aus. Dies wird direkt durch die jüngsten Webalizer-Top-100-UAs gestützt: <strong>72,7 % Standard-Browser im Nov 2026</strong> und <strong>74,0 % im Dez 2026 (18T)</strong>.</p>
+      </div>
+      <div class="card gold-accent">
+        <h3>KI-Ökosystem &amp; GEO-Relevanz</h3>
+        <p><strong>134.584 KI-Crawler-Besuche (24M)</strong> – u. a. <code>ChatGPT-User</code> (20.188 Live-Nutzerabrufe), <code>OAI-SearchBot</code> (13.340), <code>ClaudeBot</code> (6.453), <code>GPTBot</code> (4.949), <code>PerplexityBot</code> (1.289) – plus <strong>386 ChatGPT-Referrals</strong> zeigen starke Verankerung in KI-Systemen.</p>
+      </div>
+      <div class="card navy-accent">
+        <h3>DACH-Kernmarkt + Intl. Option (GSC)</h3>
+        <p>In der Google Search Console (Web 16M, separat) entfallen <strong>80,1 % der Klicks (2.622) auf DACH</strong> (DE 2.016, AT 400, CH 206) und <strong>19,9 % (651) auf internationale Märkte</strong> (primär via UNAIQUE.NET).</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 9 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 10: B2B-INBOUND & UNIT ECONOMICS ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Wirtschaftliche Basis &amp; Unit Economics</div>
+      <h1>ca. 22.200 EUR B2B-Inbound-Proof 2026 (0 € Ads) &amp; &gt;85 % SaaS-Zielmarge</h1>
+    </div>
+    <div class="badge">~996 EUR/Jahr Fixkosten · ~0,15 EUR/Artikel API</div>
+  </div>
+  <div class="slide-body">
+    <div class="chart-box" style="max-height:72mm;">
+      <svg class="chart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 355" width="960" height="355" style="background:#FFFFFF;font-family:Segoe UI, Inter, Helvetica Neue, Arial, sans-serif;">
+  <rect x="0" y="0" width="960" height="355" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="959" height="354" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="#0F2537"/>
+  <text x="28" y="34" font-size="17" font-weight="700" fill="#0F2537">Wirtschaftliche Basis: B2B-Inbound-Nachweis 2026 &amp; SaaS-Unit-Economics</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">Schlanke Infrastruktur (~996 EUR/Jahr Fixkosten) trifft auf validierte B2B-Zahlungsbereitschaft und &gt;85 % SaaS-Zielmarge</text>
+  <line x1="28" y1="66" x2="932" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="86" width="445" height="212" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="44" y="110" font-size="13" font-weight="700" fill="#0F2537">2026 B2B-Inbound-Proof vs. Fixkosten (EUR)</text>
+  <text x="44" y="126" font-size="9.8" fill="#64748B">0 € Werbebudget · 0 Kaltakquise · rein passiv über Impressums-Anfragen</text>
+  <text x="230" y="158" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">Freelancer-Mandat (Nov 2026)</text>
+  <rect x="238" y="146" width="138.5" height="18" rx="3" fill="#0F2537"/>
+  <text x="383.5" y="159" font-size="10" font-weight="700" fill="#0F2537">knapp 13.400 €</text>
+  <text x="230" y="192" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">Unternehmen Chemnitz (Mär/Jun/Dez)</text>
+  <rect x="238" y="180" width="82.7" height="18" rx="3" fill="#334E68"/>
+  <text x="327.7" y="193" font-size="10" font-weight="700" fill="#0F2537">8.000 €</text>
+  <text x="230" y="226" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">Unternehmen Potsdam (Sep 2026)</text>
+  <rect x="238" y="214" width="8.3" height="18" rx="3" fill="#1B7F5C"/>
+  <text x="253.3" y="227" font-size="10" font-weight="700" fill="#0F2537">800 €</text>
+  <text x="230" y="260" text-anchor="end" font-size="10" font-weight="600" fill="#0F2537">Fixkosten p.a. (Server + 3 Domains)</text>
+  <rect x="238" y="248" width="10.3" height="18" rx="3" fill="#C59B27"/>
+  <text x="255.3" y="261" font-size="10" font-weight="700" fill="#0F2537">~996 € / Jahr</text>
+  <text x="44" y="286" font-size="9.2" font-weight="600" fill="#334E68">Gesamt-Nachfrage-Proof 2026: ca. 22.200 EUR Consulting (kein SaaS-ARR-Multiple)</text>
+  <rect x="490" y="86" width="442" height="212" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="506" y="110" font-size="13" font-weight="700" fill="#0F2537">Unit Economics: KI-Artikel &amp; SaaS-Marge</text>
+  <text x="506" y="126" font-size="9.8" fill="#64748B">Variable API-Kosten: ~0,15 EUR / Artikel · Fixkosten-Downgrade technisch möglich</text>
+  <text x="506" y="155" font-size="10.2" font-weight="700" fill="#0F2537">Credit-Paket (1,00 €/Artikel)</text>
+  <text x="904" y="155" text-anchor="end" font-size="10" font-weight="700" fill="#1B7F5C">85,0 % Bruttomarge</text>
+  <rect x="506" y="160" width="59.7" height="15" rx="2" fill="#C59B27"/>
+  <rect x="565.7" y="160" width="338.3" height="15" rx="2" fill="#1B7F5C"/>
+  <text x="535.9" y="171" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F2537">API</text>
+  <text x="734.9" y="171" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FFFFFF">Deckungsbeitrag (0,85 € vs. 0,15 € API)</text>
+  <text x="506" y="199" font-size="10.2" font-weight="700" fill="#0F2537">Pro-Abo (29 €/Mon. · 25 Art.)</text>
+  <text x="904" y="199" text-anchor="end" font-size="10" font-weight="700" fill="#1B7F5C">87,1 % Bruttomarge</text>
+  <rect x="506" y="204" width="51.5" height="15" rx="2" fill="#C59B27"/>
+  <rect x="557.5" y="204" width="346.5" height="15" rx="2" fill="#1B7F5C"/>
+  <text x="531.7" y="215" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F2537">API</text>
+  <text x="730.7" y="215" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FFFFFF">Deckungsbeitrag (25,25 € vs. 3,75 € API)</text>
+  <text x="506" y="243" font-size="10.2" font-weight="700" fill="#0F2537">Agentur-Tarif (99 €/Mon. · 80 Art.)</text>
+  <text x="904" y="243" text-anchor="end" font-size="10" font-weight="700" fill="#1B7F5C">87,9 % Bruttomarge</text>
+  <rect x="506" y="248" width="48.2" height="15" rx="2" fill="#C59B27"/>
+  <rect x="554.2" y="248" width="349.8" height="15" rx="2" fill="#1B7F5C"/>
+  <text x="530.1" y="259" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0F2537">API</text>
+  <text x="729.1" y="259" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FFFFFF">Deckungsbeitrag (87,00 € vs. 12,00 € API)</text>
+  <text x="506" y="286" font-size="8.8" fill="#64748B">Hinweis: Rechenbeispiele für künftige SaaS-/Credit-Tarife auf Basis realer ~0,15 €/Artikel API-Kosten.</text>
+  <!-- Footer -->
+  <line x1="28" y1="321" x2="932" y2="321" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="341" font-size="9.5" fill="#64748B">Quelle: Betreiberangaben (Umsatznachweise 2026 im Datenraum prüfbar; Fixkosten: ~36 €/J. Domains, ~80 €/Mon. Server; API ~0,15 €/Artikel).</text>
+</svg>
+    </div>
+    <div class="grid-2" style="flex:1;">
+      <div class="card navy-accent">
+        <h3>Transparente Einordnung B2B-Inbound 2026</h3>
+        <ul class="clean">
+          <li><strong>Nachgewiesene Erlöse:</strong> knapp <strong>13.400 EUR</strong> (Freelancer, Nov 2026), <strong>8.000 EUR</strong> (Unternehmen Chemnitz, Mär/Jun/Dez 2026), <strong>800 EUR</strong> (Unternehmen Potsdam, Sep 2026) = <strong>ca. 22.200 EUR</strong>.</li>
+          <li><strong>Akquiseaufwand:</strong> <strong>0 EUR Werbebudget, 0 Kaltakquise</strong> – ausschließlich passive Anfragen über das Impressum, <em>vor</em> jeder aktiven Monetarisierung.</li>
+          <li><strong>M&amp;A-Klarstellung:</strong> Explizit als Consulting-/Dienstleistungsumsatz mit Projektkonzentration deklariert – belegt reale B2B-Zahlungsbereitschaft und Vertrauen in die Marke.</li>
+        </ul>
+      </div>
+      <div class="card em-accent">
+        <h3>Schlanke Kostenstruktur &amp; Skalierbarkeit</h3>
+        <ul class="clean">
+          <li><strong>Domains:</strong> ~<strong>36 EUR/Jahr</strong> gesamt (~12 EUR/Jahr pro Domain für alle 3 Assets).</li>
+          <li><strong>Server-Infrastruktur:</strong> aktuell ~<strong>80 EUR/Monat</strong> (~960 EUR/Jahr) – technisch problemloses <strong>Downgrade-Potenzial</strong> zur weiteren Fixkosten-Senkung.</li>
+          <li><strong>Variable KI-API-Kosten:</strong> ca. <strong>0,15 EUR je generiertem Artikel</strong> – ermöglicht bei Einführung von SaaS-Abos oder Credit-Tarifen dauerhaft <strong>&gt;85 % Bruttomarge</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 10 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 11: WERTHEBEL & LIEFERUMFANG ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">Wachstums-Roadmap &amp; Asset-Lieferumfang</div>
+      <h1>Priorisierte Werthebel ab Tag 1 &amp; Schlüsselfertige Übergabe (+ 10 Std. Consulting)</h1>
+    </div>
+    <div class="badge">Turnkey Asset Deal</div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2" style="flex:1;">
+      <div class="card em-accent">
+        <h3>Priorisierte Werthebel ab Tag 1 (nach Ertragspotenzial)</h3>
+        <ul class="clean">
+          <li><strong>1. SaaS-/Credit-Paywall &amp; High-RPM Affiliate (Prio 1):</strong> Aktivierung von Freemium-/Credit-Tarifen auf dem bestehenden KI-Workflow (&gt;85 % Marge bei ~0,15 €/Artikel) sowie hochvergüteter B2B-Affiliate-Partnerprogramme (KI-, SEO-, Hosting- &amp; Copywriting-Tools).</li>
+          <li><strong>2. Systematische B2B-Lead-Funnels (Prio 2):</strong> Prominente Agentur-/Leistungs-CTAs und direkte Terminbuchung auf allen Top-Einstiegsseiten statt unauffälligem Impressums-Formular – systematisiert den validierten 22.200-€-Inbound-Kanal.</li>
+          <li><strong>3. Gebündelte 3&times; DR-52-SEO-Power &amp; Quick-Win-Push (Prio 3):</strong> Sofortige Autorität für eigene Agentur-/SaaS-Projekte &amp; Themensilos (spart 18–36 Monate Aufbauzeit), Push der Pos.-7–30 Keywords auf Seite 1 sowie Content-Pruning auf <code>ArtikelSchreiber.com</code>.</li>
+          <li><strong>4. Display-Werbung (ergänzende Basis):</strong> Realistisch als begleitende Grundmonetarisierung nutzbar, bewusst nicht als Haupt-ROI-Treiber kalkuliert.</li>
+        </ul>
+      </div>
+      <div class="card navy" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3>Schlüsselfertiger Lieferumfang (100 % Komplettpaket)</h3>
+          <ul class="clean">
+            <li><strong>Alle 3 Domain-Auth-Codes:</strong> <code>ArtikelSchreiber.com</code>, <code>ArtikelSchreiben.com</code>, <code>UNAIQUE.NET</code>.</li>
+            <li><strong>Server- &amp; Root-Zugang:</strong> Vollständiger Transfer über den Provider inkl. lauffähiger Produktivumgebung (oder begleitete Migration / Downgrade).</li>
+            <li><strong>Quellcodes, Templates &amp; Skripte:</strong> Kompletter KI-Textgenerator-Code, API-Integrationen, Frontend-Templates &amp; Automatisierungsskripte.</li>
+            <li><strong>Datenbanken &amp; Daten-Dateien:</strong> Vollständige Datenbanken, Content-Bestände, Webalizer-Historie &amp; Konfigurationsdateien.</li>
+            <li><strong>Security, Firewalls &amp; Crontabs:</strong> Sämtliche Bot-/Firewall-Regeln, Härtungs-Skripte und periodische Wartungs-Jobs.</li>
+          </ul>
+        </div>
+        <div style="background:rgba(197,155,39,0.2);border:1px solid #C59B27;border-radius:5px;padding:3.5mm;margin-top:2mm;">
+          <strong style="color:#F5D77A;font-size:9.2pt;">+ 10 Experten-Consultingstunden inklusive</strong>
+          <p style="font-size:8.1pt;color:#F8FAFC;margin-top:1mm;">Technik-Walkthrough, Migration/Server-Downgrade sowie individuelle SEO- &amp; Monetarisierungs-Roadmap direkt mit dem Gründer (weitere Stunden optional buchbar).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 11 / 12</strong></span>
+        </div>
+</section>
+
+<!-- ==================== FOLIE 12: TRANSAKTIONSPROZESS & KONTAKT ==================== -->
+<section class="slide">
+  <div class="top-bar"></div>
+  <div class="slide-header">
+    <div>
+      <div class="kicker">M&amp;A-Closing &amp; Direktkontakt</div>
+      <h1>Transaktionssicherer 4-Stufen-Prozess mit Treuhand-Absicherung</h1>
+    </div>
+    <div class="badge">Escrow.com (~550 €/Partei) oder Anderkonto</div>
+  </div>
+  <div class="slide-body">
+    <div class="grid-4" style="flex:1;">
+      <div class="step-box">
+        <div class="step-num">Schritt 1 · Due Diligence</div>
+        <h4>Datenraum &amp; Live-Einblick</h4>
+        <p>Vertrauliches Erstgespräch &amp; sofortiger Zugang zum Datenraum: originale GSC-Exporte (16M Web/Bild &amp; Backlinks), Webalizer-24M-/Session-Analysen, Umsatznachweise 2026 sowie Live-Walkthrough in Architektur &amp; Quellcode.</p>
+      </div>
+      <div class="step-box s2">
+        <div class="step-num">Schritt 2 · Vertrag &amp; Treuhand</div>
+        <h4>APA &amp; sichere Einzahlung</h4>
+        <p>Abschluss eines schriftlichen Asset Purchase Agreements (APA) und Eröffnung der Treuhandabwicklung über <strong>Escrow.com (EUR-Überweisung, 50/50 ca. 550 EUR/Partei)</strong> ODER ein <strong>deutsches anwaltliches Anderkonto</strong> nach Käuferwahl.</p>
+      </div>
+      <div class="step-box s3">
+        <div class="step-num">Schritt 3 · Übergabe &amp; Prüfung</div>
+        <h4>Turnkey-Transfer &amp; Verifikation</h4>
+        <p>Übergabe aller 3 Domain-Auth-Codes, Provider-Transfer von Server/Root-Zugang, Quellcodes, Datenbanken, Crontabs und Firewalls. Der Käufer prüft sämtliche Zugänge und Funktionen während der Inspektionsfrist.</p>
+      </div>
+      <div class="step-box s4">
+        <div class="step-num">Schritt 4 · Closing &amp; Start</div>
+        <h4>Freigabe &amp; 10 Std. Consulting</h4>
+        <p>Nach technischer Abnahme durch den Käufer erfolgt die treuhänderische Kaufpreis-Freigabe, ordnungsgemäße Rechnungsstellung und der unmittelbare Start der <strong>10 inkludierten Experten-Consultingstunden</strong>.</p>
+      </div>
+    </div>
+
+    <div class="grid-2-60">
+      <div class="card navy" style="padding:4.5mm 6mm;">
+        <h3>Direktkontakt für Datenraum-Zugang &amp; Erstgespräch</h3>
+        <p style="font-size:10.5pt;font-weight:700;color:#FFFFFF;margin-bottom:1.5mm;">Sebastian Enger &nbsp;·&nbsp; Gründer &amp; Alleineigentümer</p>
+        <p style="font-size:9.2pt;">E-Mail: <strong style="color:#F5D77A;">Sebastian.Enger@ArtikelSchreiber.com</strong> &nbsp;|&nbsp; Telefon: <strong style="color:#F5D77A;">+49 152 561 562 82</strong></p>
+        <p style="font-size:8pt;color:#94A3B8;margin-top:2mm;">Diskreter Direktverkauf ohne Maklercourtage · Vollständiges Due-Diligence-Faktenblatt &amp; Rohdaten-Paket auf Anfrage sofort verfügbar.</p>
+      </div>
+      <div class="card gold-accent" style="padding:4.5mm 5mm;">
+        <h3>Kaufpreis &amp; Steuerhinweis</h3>
+        <p><strong>Kaufpreis: 60.000 EUR (Verhandlungsbasis / strukturierter Asset Deal)</strong></p>
+        <p style="margin-top:1.5mm;font-size:8pt;">Endpreis ohne MwSt.-Ausweisung gemäß § 19 UStG (Kleinunternehmerregelung) bzw. vorbehaltlich steuerlicher Prüfung einer nicht steuerbaren Geschäftsveräußerung im Ganzen (§ 1 Abs. 1a UStG).</p>
+        <p style="margin-top:1.5mm;font-size:7.6pt;color:#64748B;">Verbindliche Treuhandabwicklung · Auszahlung erst nach technischer Abnahme.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+          <span>VERTRAULICH · M&amp;A-Verkaufs-Exposé: ArtikelSchreiber.com · ArtikelSchreiben.com · UNAIQUE.NET</span>
+          <span>60.000 EUR VB · Treuhand (Escrow.com / Anderkonto) · Stand: 18.12.2026 &nbsp;|&nbsp; <strong>Folie 12 / 12</strong></span>
+        </div>
+</section>
+
+</body>
+</html>
